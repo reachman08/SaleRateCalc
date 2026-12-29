@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">세일 &amp; 환율</string>
+
+    <!-- 하단 탭 -->
+    <string name="tab_calc">계산</string>
+    <string name="tab_fx">환율</string>
+    <string name="tab_history">기록</string>
+    <string name="tab_settings">설정</string>
+
+    <!-- 계산 탭 -->
+    <string name="calc_currency_label">통화</string>
+    <string name="calc_price_hint">가격 입력</string>
+    <string name="calc_price_label">원래 가격</string>
+    <string name="calc_discount_label">할인율</string>
+    <string name="calc_extra_toggle">+ 추가 할인</string>
+    <string name="calc_extra_label">추가 할인율</string>
+    <string name="calc_effective_discount">총 할인율 %1$s%%</string>
+    <string name="calc_tax_label">세금</string>
+    <string name="calc_tax_none">세금 없음</string>
+    <string name="calc_tax_hint">세금은 입력한 가격에 더해집니다</string>
+    <string name="calc_result_final">최종 금액</string>
+    <string name="calc_result_saved">아낀 금액</string>
+    <string name="calc_result_tax">세금 (%1$s%%)</string>
+    <string name="calc_result_discounted">할인 후 금액</string>
+    <string name="calc_convert_title">다른 통화로 보면</string>
+    <string name="calc_save">저장</string>
+    <string name="calc_saved_done">기록에 저장했습니다</string>
+    <string name="calc_memo_hint">메모 (선택)</string>
+    <string name="calc_need_price">금액을 입력하면 바로 계산됩니다</string>
+    <string name="calc_rate_unavailable">환율 없음 — 환율 탭에서 새로고침</string>
+    <string name="calc_quick_discount">빠른 할인</string>
+
+    <!-- 환율 탭 -->
+    <string name="fx_title">환율 계산기</string>
+    <string name="fx_from">보내는 금액</string>
+    <string name="fx_to">받는 금액</string>
+    <string name="fx_swap">⇅ 방향 바꾸기</string>
+    <string name="fx_refresh">↻ 환율 새로고침</string>
+    <string name="fx_refreshing">환율을 불러오는 중…</string>
+    <string name="fx_rates_title">오늘의 환율</string>
+    <string name="fx_updated_at">최근 환율: %1$s</string>
+    <string name="fx_offline_cached">오프라인 — 저장된 환율</string>
+    <string name="fx_online">온라인</string>
+    <string name="fx_no_rates">아직 환율이 없습니다. 새로고침을 눌러 주세요.</string>
+    <string name="fx_rate_error">환율을 불러오지 못했습니다. 저장된 환율을 사용합니다.</string>
+    <string name="fx_100_jpy">100엔 = %1$s</string>
+    <string name="fx_1_usd">1달러 = %1$s</string>
+    <string name="fx_rate_generic">%1$s 1 = %2$s</string>
+    <string name="fx_invalid">—</string>
+
+    <!-- 기록 탭 -->
+    <string name="history_title">계산 기록</string>
+    <string name="history_empty">저장한 계산이 없습니다</string>
+    <string name="history_count">계산 기록 (%1$s)</string>
+    <string name="history_delete">삭제</string>
+    <string name="history_delete_all">전체 삭제</string>
+    <string name="history_confirm_all">정말 전부 삭제할까요?</string>
+    <string name="history_confirm_yes">삭제</string>
+    <string name="history_cancel">취소</string>
+    <string name="history_original">원래 %1$s</string>
+    <string name="history_discount_line">할인 %1$s%%</string>
+    <string name="history_tax_line">세금 %1$s%% %2$s</string>
+    <string name="history_final">최종 금액</string>
+    <string name="history_saved">아낀 금액 %1$s</string>
+    <string name="history_deleted">삭제했습니다</string>
+    <string name="history_cleared">전체 기록을 삭제했습니다</string>
+    <string name="history_conversions">다른 통화</string>
+
+    <!-- 설정 탭 -->
+    <string name="settings_title">설정</string>
+    <string name="settings_language">언어</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_en">English</string>
+    <string name="settings_currencies">사용할 통화</string>
+    <string name="settings_currencies_hint">계산과 환율에 함께 보여 줄 통화를 고릅니다 (최소 2개)</string>
+    <string name="settings_currency_update">↻ 통화 목록 업데이트 (GitHub)</string>
+    <string name="settings_currency_updating">통화 목록을 불러오는 중…</string>
+    <string name="settings_currency_updated">통화 %1$s개를 불러왔습니다. 아래에서 켜 보세요.</string>
+    <string name="settings_currency_error">통화 목록을 불러오지 못했습니다. 기본 통화를 사용합니다.</string>
+    <string name="settings_extra_none">추가 통화 없음 — 위 버튼으로 불러오세요</string>
+    <string name="settings_fx">환율</string>
+    <string name="settings_tax_default">기본 세금 모드</string>
+    <string name="settings_error_log">오류 로그</string>
+    <string name="settings_error_copy">📋 오류 로그 복사</string>
+    <string name="settings_error_view">👁 오류 로그 보기</string>
+    <string name="settings_error_hide">숨기기</string>
+    <string name="settings_error_clear">로그 지우기</string>
+    <string name="settings_error_share">📤 오류 로그 내보내기</string>
+    <string name="settings_error_share_title">오류 로그 공유</string>
+    <string name="settings_error_empty">오류 기록이 없습니다</string>
+    <string name="settings_error_copied">오류 로그를 복사했습니다</string>
+    <string name="settings_error_cleared">오류 로그를 지웠습니다</string>
+    <string name="settings_update">GitHub 업데이트 확인</string>
+    <string name="settings_version">버전</string>
+    <string name="settings_version_value">v%1$s (빌드 %2$s)</string>
+    <string name="settings_update_checking">업데이트 확인 중…</string>
+    <string name="settings_update_latest">최신 버전입니다 (v%1$s)</string>
+    <string name="settings_update_available">새 버전 v%1$s 이(가) 있습니다</string>
+    <string name="settings_update_error">업데이트 정보를 확인하지 못했습니다</string>
+    <string name="settings_update_download">다운로드 및 설치</string>
+    <string name="settings_update_downloading">다운로드 중 %1$s%%</string>
+    <string name="settings_update_download_error">다운로드 실패 (%1$s)</string>
+    <string name="settings_update_verify_error">파일 검증 실패</string>
+    <string name="settings_update_install_opened">설치 화면을 열었습니다</string>
+    <string name="settings_install_permission_needed">“알 수 없는 앱 설치”를 허용한 뒤 다시 눌러 주세요</string>
+    <string name="settings_privacy_note">환율은 open.er-api.com, 통화·업데이트 목록은 GitHub에서만 받아옵니다. 입력한 금액과 기록은 휴대폰 안에만 저장됩니다.</string>
+    <string name="settings_currency_min_two">통화는 최소 2개를 켜 두어야 합니다</string>
+</resources>

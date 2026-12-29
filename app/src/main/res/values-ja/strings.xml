@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">割引 &amp; 為替</string>
+
+    <!-- 下部タブ -->
+    <string name="tab_calc">計算</string>
+    <string name="tab_fx">為替</string>
+    <string name="tab_history">履歴</string>
+    <string name="tab_settings">設定</string>
+
+    <!-- 計算タブ -->
+    <string name="calc_currency_label">通貨</string>
+    <string name="calc_price_hint">価格を入力</string>
+    <string name="calc_price_label">元の価格</string>
+    <string name="calc_discount_label">割引率</string>
+    <string name="calc_extra_toggle">＋追加割引</string>
+    <string name="calc_extra_label">追加割引率</string>
+    <string name="calc_effective_discount">合計割引率 %1$s%%</string>
+    <string name="calc_tax_label">税金</string>
+    <string name="calc_tax_none">税なし</string>
+    <string name="calc_tax_hint">税は入力した価格に加算されます</string>
+    <string name="calc_result_final">最終金額</string>
+    <string name="calc_result_saved">節約額</string>
+    <string name="calc_result_tax">税 (%1$s%%)</string>
+    <string name="calc_result_discounted">割引後価格</string>
+    <string name="calc_convert_title">他の通貨で見ると</string>
+    <string name="calc_save">保存</string>
+    <string name="calc_saved_done">履歴に保存しました</string>
+    <string name="calc_memo_hint">メモ（任意）</string>
+    <string name="calc_need_price">金額を入力するとすぐに計算されます</string>
+    <string name="calc_rate_unavailable">レートなし — 為替タブで更新</string>
+    <string name="calc_quick_discount">クイック割引</string>
+
+    <!-- 為替タブ -->
+    <string name="fx_title">為替計算機</string>
+    <string name="fx_from">送る金額</string>
+    <string name="fx_to">受け取る金額</string>
+    <string name="fx_swap">⇅ 通貨を入れ替え</string>
+    <string name="fx_refresh">↻ レート更新</string>
+    <string name="fx_refreshing">レートを取得中…</string>
+    <string name="fx_rates_title">今日のレート</string>
+    <string name="fx_updated_at">最新レート: %1$s</string>
+    <string name="fx_offline_cached">オフライン — 保存済みレート</string>
+    <string name="fx_online">オンライン</string>
+    <string name="fx_no_rates">まだレートがありません。更新を押してください。</string>
+    <string name="fx_rate_error">レートを取得できませんでした。保存済みのレートを使います。</string>
+    <string name="fx_100_jpy">100円 = %1$s</string>
+    <string name="fx_1_usd">1ドル = %1$s</string>
+    <string name="fx_rate_generic">%1$s 1 = %2$s</string>
+    <string name="fx_invalid">—</string>
+
+    <!-- 履歴タブ -->
+    <string name="history_title">計算履歴</string>
+    <string name="history_empty">保存した計算はありません</string>
+    <string name="history_count">計算履歴 (%1$s)</string>
+    <string name="history_delete">削除</string>
+    <string name="history_delete_all">すべて削除</string>
+    <string name="history_confirm_all">本当にすべて削除しますか？</string>
+    <string name="history_confirm_yes">削除</string>
+    <string name="history_cancel">キャンセル</string>
+    <string name="history_original">元値 %1$s</string>
+    <string name="history_discount_line">割引 %1$s%%</string>
+    <string name="history_tax_line">税 %1$s%% %2$s</string>
+    <string name="history_final">最終金額</string>
+    <string name="history_saved">節約額 %1$s</string>
+    <string name="history_deleted">削除しました</string>
+    <string name="history_cleared">すべての履歴を削除しました</string>
+    <string name="history_conversions">他の通貨</string>
+
+    <!-- 設定タブ -->
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_en">English</string>
+    <string name="settings_currencies">使用する通貨</string>
+    <string name="settings_currencies_hint">計算と為替に表示する通貨を選びます（2つ以上）</string>
+    <string name="settings_currency_update">↻ 通貨リスト更新 (GitHub)</string>
+    <string name="settings_currency_updating">通貨リストを取得中…</string>
+    <string name="settings_currency_updated">通貨を%1$s件取得しました。下でオンにできます。</string>
+    <string name="settings_currency_error">通貨リストを取得できませんでした。基本通貨を使います。</string>
+    <string name="settings_extra_none">追加通貨なし — 上のボタンで取得</string>
+    <string name="settings_fx">為替レート</string>
+    <string name="settings_tax_default">既定の税モード</string>
+    <string name="settings_error_log">エラーログ</string>
+    <string name="settings_error_copy">📋 エラーログをコピー</string>
+    <string name="settings_error_view">👁 エラーログを見る</string>
+    <string name="settings_error_hide">隠す</string>
+    <string name="settings_error_clear">ログを消す</string>
+    <string name="settings_error_share">📤 エラーログを共有</string>
+    <string name="settings_error_share_title">エラーログを共有</string>
+    <string name="settings_error_empty">エラー記録はありません</string>
+    <string name="settings_error_copied">エラーログをコピーしました</string>
+    <string name="settings_error_cleared">エラーログを消しました</string>
+    <string name="settings_update">GitHub アップデート確認</string>
+    <string name="settings_version">バージョン</string>
+    <string name="settings_version_value">v%1$s (ビルド %2$s)</string>
+    <string name="settings_update_checking">アップデート確認中…</string>
+    <string name="settings_update_latest">最新バージョンです (v%1$s)</string>
+    <string name="settings_update_available">新しいバージョン v%1$s があります</string>
+    <string name="settings_update_error">アップデート情報を確認できませんでした</string>
+    <string name="settings_update_download">ダウンロードしてインストール</string>
+    <string name="settings_update_downloading">ダウンロード中 %1$s%%</string>
+    <string name="settings_update_download_error">ダウンロード失敗 (%1$s)</string>
+    <string name="settings_update_verify_error">ファイル検証失敗</string>
+    <string name="settings_update_install_opened">インストール画面を開きました</string>
+    <string name="settings_install_permission_needed">「提供元不明のアプリ」を許可してからもう一度押してください</string>
+    <string name="settings_privacy_note">レートは open.er-api.com、通貨・アップデート情報は GitHub からのみ取得します。入力した金額と履歴は端末内にのみ保存されます。</string>
+    <string name="settings_currency_min_two">通貨は2つ以上オンにしてください</string>
+</resources>

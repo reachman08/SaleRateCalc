@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29T13:40:00+09:00",
+  "note": "SaleRateCalc 추가 통화 목록 — 기본 내장 KRW/USD/JPY 외에 설정 > 사용할 통화에서 켜서 사용합니다.",
+  "currencies": [
+    { "code": "EUR", "symbol": "€", "nameKo": "유로", "nameJa": "ユーロ", "nameEn": "Euro", "decimals": 2, "flag": "🇪🇺" },
+    { "code": "GBP", "symbol": "£", "nameKo": "영국 파운드", "nameJa": "英ポンド", "nameEn": "British Pound", "decimals": 2, "flag": "🇬🇧" },
+    { "code": "CNY", "symbol": "CN¥", "nameKo": "중국 위안", "nameJa": "中国人民元", "nameEn": "Chinese Yuan", "decimals": 2, "flag": "🇨🇳" },
+    { "code": "TWD", "symbol": "NT$", "nameKo": "대만 달러", "nameJa": "台湾ドル", "nameEn": "Taiwan Dollar", "decimals": 2, "flag": "🇹🇼" },
+    { "code": "THB", "symbol": "฿", "nameKo": "태국 바트", "nameJa": "タイバーツ", "nameEn": "Thai Baht", "decimals": 2, "flag": "🇹🇭" },
+    { "code": "VND", "symbol": "₫", "nameKo": "베트남 동", "nameJa": "ベトナムドン", "nameEn": "Vietnamese Dong", "decimals": 0, "flag": "🇻🇳" },
+    { "code": "CAD", "symbol": "C$", "nameKo": "캐나다 달러", "nameJa": "カナダドル", "nameEn": "Canadian Dollar", "decimals": 2, "flag": "🇨🇦" },
+    { "code": "AUD", "symbol": "A$", "nameKo": "호주 달러", "nameJa": "豪ドル", "nameEn": "Australian Dollar", "decimals": 2, "flag": "🇦🇺" }
+  ]
+}
