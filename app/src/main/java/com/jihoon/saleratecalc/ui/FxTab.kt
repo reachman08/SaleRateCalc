@@ -1,253 +1,220 @@
 package com.jihoon.saleratecalc.ui
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Badge
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jihoon.saleratecalc.R
-import com.jihoon.saleratecalc.core.Currency
 import com.jihoon.saleratecalc.core.FxEngine
+import com.jihoon.saleratecalc.core.KeypadExpression
 import com.jihoon.saleratecalc.core.MoneyFormat
 
+/**
+ * 환율 탭 — 참고 스크린샷과 같은 내장 키패드 환율 변환기.
+ * 위: 보내는 통화 / 받는 통화 (통화 버튼 + 숫자 상자, 소프트 키보드 없음)
+ * 아래: 기준 시각 · 1단위 환율 줄 + 큰 4×4 숫자 키패드
+ */
 @Composable
 fun FxTab(state: UiState, vm: MainViewModel) {
     val s = state
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(stringResource(R.string.fx_title), style = MaterialTheme.typography.headlineMedium)
+    var pickerTarget by remember { mutableStateOf<FxField?>(null) }
+    val fromCurrency = s.currency(s.fxFrom)
+    val toCurrency = s.currency(s.fxTo)
+    val activeCurrency = if (s.fxActiveField == FxField.FROM) fromCurrency else toCurrency
 
-        // 보내는 금액
-        AmountCard(
-            label = stringResource(R.string.fx_from),
-            amount = s.fxFromText,
-            onAmountChange = vm::onFxFromChange,
-            currency = s.currency(s.fxFrom),
-            active = s.activeCurrencies,
-            selectedCode = s.fxFrom,
-            onSelectCurrency = vm::setFxFrom
-        )
-
-        // ⇅ 방향 바꾸기 — 왼손이 닿는 왼쪽
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-            FilledTonalButton(onClick = { vm.swapFx() }, shape = RoundedCornerShape(16.dp)) {
-                Text(stringResource(R.string.fx_swap), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // 받는 금액 (양방향 입력)
-        AmountCard(
-            label = stringResource(R.string.fx_to),
-            amount = s.fxToText,
-            onAmountChange = vm::onFxToChange,
-            currency = s.currency(s.fxTo),
-            active = s.activeCurrencies,
-            selectedCode = s.fxTo,
-            onSelectCurrency = vm::setFxTo
-        )
-
-        // 오늘의 환율 카드
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-            shape = RoundedCornerShape(20.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(stringResource(R.string.fx_rates_title), style = MaterialTheme.typography.titleMedium)
-                if (s.rates.isEmpty()) {
-                    Text(
-                        stringResource(R.string.fx_no_rates),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    rateLines(s).forEach { (base, target) ->
-                        Text(
-                            rateLineText(base, target, s),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
-                    val ts = s.fxFetchedAtMs?.let { formatTimestamp(it) }
-                    if (ts != null) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                stringResource(R.string.fx_updated_at, ts),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Badge(
-                                containerColor = if (s.fxSessionOnline) MaterialTheme.colorScheme.secondary
-                                else MaterialTheme.colorScheme.tertiary,
-                                contentColor = if (s.fxSessionOnline) MaterialTheme.colorScheme.onSecondary
-                                else MaterialTheme.colorScheme.onTertiary
-                            ) {
-                                Text(
-                                    stringResource(
-                                        if (s.fxSessionOnline) R.string.fx_online
-                                        else R.string.fx_offline_cached
-                                    ),
-                                    fontSize = 12.sp,
-                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // ↻ 환율 새로고침 — 왼쪽
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-            Button(
-                onClick = { vm.refreshRates() },
-                enabled = !s.fxRefreshing,
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Text(
-                    if (s.fxRefreshing) stringResource(R.string.fx_refreshing)
-                    else stringResource(R.string.fx_refresh),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun AmountCard(
-    label: String,
-    amount: String,
-    onAmountChange: (String) -> Unit,
-    currency: Currency,
-    active: List<Currency>,
-    selectedCode: String,
-    onSelectCurrency: (String) -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        shape = RoundedCornerShape(20.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+    Column(Modifier.fillMaxSize()) {
+        // 윗줄 제목 + ↻ 환율 새로고침
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                stringResource(R.string.fx_title),
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.weight(1f)
             )
-            OutlinedTextField(
-                value = amount,
-                onValueChange = onAmountChange,
-                modifier = Modifier.fillMaxWidth(),
-                prefix = {
+            IconButton(onClick = { vm.refreshRates() }, enabled = !s.fxRefreshing) {
+                if (s.fxRefreshing) {
+                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.5.dp)
+                } else {
                     Text(
-                        currency.symbol + " ",
-                        fontSize = 26.sp,
+                        "↻",
+                        fontSize = 30.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
-                },
-                textStyle = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = 30.sp,
-                    fontWeight = FontWeight.Bold
-                ),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = if (currency.decimals == 0) KeyboardType.Number else KeyboardType.Decimal
-                ),
-                singleLine = true
-            )
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                active.forEach { c ->
-                    FilterChip(
-                        selected = c.code == selectedCode,
-                        onClick = { onSelectCurrency(c.code) },
-                        label = {
-                            Text(c.shortLabel(), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                    )
                 }
             }
         }
-    }
-}
 
-/** 환율 카드에 보여 줄 (기준 통화 → 대상 통화) 목록: 주요 쌍(엔·달러)을 먼저, 나머지 활성 통화 쌍도 포함 */
-private fun rateLines(s: UiState): List<Pair<String, String>> {
-    val out = ArrayList<Pair<String, String>>()
-    fun add(base: String, target: String) {
-        if (base != target && base in s.activeCodes && target in s.activeCodes && (base to target) !in out) {
-            out.add(base to target)
-        }
-    }
-    add(s.fxFrom, s.fxTo)
-    for (base in listOf("JPY", "USD")) {
-        if (base in s.activeCodes) {
-            for (target in s.activeCodes) add(base, target)
-        }
-    }
-    return out
-}
+        // 가운데: 두 통화 줄 + 기준 시각/환율 정보
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                stringResource(R.string.fx_from_currency),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                CurrencyPickerButton(
+                    currency = fromCurrency,
+                    language = s.language,
+                    onClick = { pickerTarget = FxField.FROM },
+                    modifier = Modifier.weight(1f)
+                )
+                ValueBox(
+                    text = KeypadExpression.formatDisplay(s.fxFromText),
+                    placeholder = "0",
+                    active = s.fxActiveField == FxField.FROM,
+                    onClick = { vm.setFxActiveField(FxField.FROM) },
+                    prefix = fromCurrency.symbol,
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
-/** "100엔 = ₩819", "1달러 = ₩1,432" 같은 환율 문장 */
-@Composable
-private fun rateLineText(baseCode: String, targetCode: String, s: UiState): String {
-    val target = s.currency(targetCode)
-    val base = s.currency(baseCode)
-    val value = FxEngine.convert(
-        FxEngine.baseAmountFor(baseCode),
-        baseCode,
-        targetCode,
-        s.rates
-    ) ?: return stringResource(R.string.fx_invalid)
-    val formatted = MoneyFormat.formatRateValue(value, target)
-    return when (baseCode) {
-        "JPY" -> stringResource(R.string.fx_100_jpy, formatted)
-        "USD" -> stringResource(R.string.fx_1_usd, formatted)
-        else -> stringResource(R.string.fx_rate_generic, base.name(s.language), formatted)
+            Spacer(Modifier.height(2.dp))
+
+            Text(
+                stringResource(R.string.fx_to_currency),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                CurrencyPickerButton(
+                    currency = toCurrency,
+                    language = s.language,
+                    onClick = { pickerTarget = FxField.TO },
+                    modifier = Modifier.weight(1f)
+                )
+                ValueBox(
+                    text = KeypadExpression.formatDisplay(s.fxToText),
+                    placeholder = "0",
+                    active = s.fxActiveField == FxField.TO,
+                    onClick = { vm.setFxActiveField(FxField.TO) },
+                    prefix = toCurrency.symbol,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            // 정보 줄 — 오른쪽 정렬: 기준 시각(오프라인이면 점 표시) + * 1 JPY = 8.19 KRW
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                val ts = s.fxFetchedAtMs?.let { formatTimestampDot(it) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (s.fxFetchedAtMs != null && !s.fxSessionOnline) {
+                        Text("●", fontSize = 11.sp, color = MaterialTheme.colorScheme.tertiary)
+                        Text(
+                            stringResource(R.string.fx_offline_short),
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
+                    Text(
+                        if (ts != null) stringResource(R.string.fx_as_of, ts)
+                        else stringResource(R.string.fx_rate_missing),
+                        fontSize = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                val rate = FxEngine.rate(s.fxFrom, s.fxTo, s.rates)
+                Text(
+                    if (rate != null) {
+                        stringResource(
+                            R.string.fx_pair_rate,
+                            s.fxFrom,
+                            MoneyFormat.formatRatePlain(rate),
+                            s.fxTo
+                        )
+                    } else {
+                        stringResource(R.string.fx_rate_missing)
+                    },
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
+
+        // ＋－×÷＝ 연산 기호 줄 (필요할 때만 펼침)
+        if (s.fxShowOps) {
+            OperatorStrip(
+                onOperator = vm::onFxOperator,
+                onEquals = vm::onFxEquals,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+        }
+
+        // 큰 4×4 내장 숫자 키패드
+        NumericKeypad4x4(
+            dotEnabled = activeCurrency.decimals > 0,
+            operatorStripOpen = s.fxShowOps,
+            row2Text = "⇅",
+            row2Desc = stringResource(R.string.fx_swap_desc),
+            row3Desc = stringResource(R.string.keypad_operators),
+            onDigit = vm::onFxDigit,
+            onDoubleZero = vm::onFxDoubleZero,
+            onDot = vm::onFxDot,
+            onBackspace = vm::onFxBackspace,
+            onClear = vm::onFxClear,
+            onRow2 = vm::swapFx,
+            onRow3 = vm::toggleFxOps
+        )
+    }
+
+    val target = pickerTarget
+    if (target != null) {
+        CurrencyPickerDialog(
+            title = stringResource(
+                if (target == FxField.FROM) R.string.fx_from_currency else R.string.fx_to_currency
+            ),
+            currencies = s.allCurrencies,
+            favoriteCodes = s.activeCodes,
+            selectedCode = if (target == FxField.FROM) s.fxFrom else s.fxTo,
+            language = s.language,
+            onSelect = { code ->
+                if (target == FxField.FROM) vm.setFxFrom(code) else vm.setFxTo(code)
+                pickerTarget = null
+            },
+            onToggleFavorite = vm::toggleActiveCurrency,
+            onDismiss = { pickerTarget = null }
+        )
     }
 }

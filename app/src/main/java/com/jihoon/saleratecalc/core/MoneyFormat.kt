@@ -38,6 +38,28 @@ object MoneyFormat {
         return formatWithDecimals(safe, currency.symbol, decimals)
     }
 
+    /**
+     * 환율 한 줄 표시용: "8.19", "1,432", "0.0069".
+     * 1 이상은 소수 2자리, 1 미만은 4자리, 0.01 미만은 6자리까지 반올림하고 끝의 0 은 뗀다.
+     */
+    fun formatRatePlain(value: Double): String {
+        if (!value.isFinite() || value < 0.0) return "—"
+        val decimals = when {
+            value < 0.01 -> 6
+            value < 1.0 -> 4
+            else -> 2
+        }
+        val rounded = BigDecimal.valueOf(value)
+            .setScale(decimals, RoundingMode.HALF_UP)
+            .stripTrailingZeros()
+        if (rounded.signum() == 0) return "0"
+        val plain = rounded.toPlainString()
+        val dot = plain.indexOf('.')
+        val intPart = if (dot >= 0) plain.substring(0, dot) else plain
+        val frac = if (dot >= 0) plain.substring(dot) else ""
+        return grouped(intPart.toBigDecimal(), 0) + frac
+    }
+
     fun formatWithDecimals(amount: Double, symbol: String, decimals: Int): String {
         val safe = if (amount.isFinite()) amount else 0.0
         val negative = safe < 0.0

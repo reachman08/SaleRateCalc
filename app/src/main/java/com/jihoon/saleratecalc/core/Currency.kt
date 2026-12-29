@@ -26,9 +26,9 @@ data class Currency(
 
 /** 기본 내장 통화 3종 (KRW / USD / JPY). GitHub 에서 못 받아와도 항상 이 3개는 동작한다. */
 object BuiltInCurrencies {
-    val KRW = Currency("KRW", "₩", "대한민국 원", "韓国ウォン", "Korean Won", 0, "🇰🇷")
+    val KRW = Currency("KRW", "₩", "대한민국 원", "韓国ウォン", "South Korean Won", 0, "🇰🇷")
     val USD = Currency("USD", "$", "미국 달러", "米ドル", "US Dollar", 2, "🇺🇸")
-    val JPY = Currency("JPY", "¥", "일본 엔", "日本円", "Japanese Yen", 0, "🇯🇵")
+    val JPY = Currency("JPY", "¥", "일본 엔화", "日本円", "Japanese Yen", 0, "🇯🇵")
 
     val ALL: List<Currency> = listOf(KRW, USD, JPY)
     val DEFAULT_ACTIVE: List<String> = listOf("KRW", "USD", "JPY")

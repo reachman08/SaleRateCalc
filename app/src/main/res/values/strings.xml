@@ -10,44 +10,59 @@
 
     <!-- 계산 탭 -->
     <string name="calc_currency_label">통화</string>
-    <string name="calc_price_hint">가격 입력</string>
     <string name="calc_price_label">원래 가격</string>
+    <string name="calc_price_hint">가격 입력</string>
     <string name="calc_discount_label">할인율</string>
-    <string name="calc_extra_toggle">+ 추가 할인</string>
     <string name="calc_extra_label">추가 할인율</string>
     <string name="calc_effective_discount">총 할인율 %1$s%%</string>
     <string name="calc_tax_label">세금</string>
     <string name="calc_tax_none">세금 없음</string>
-    <string name="calc_tax_hint">세금은 입력한 가격에 더해집니다</string>
+    <string name="calc_tax_none_short">없음</string>
     <string name="calc_result_final">최종 금액</string>
     <string name="calc_result_saved">아낀 금액</string>
     <string name="calc_result_tax">세금 (%1$s%%)</string>
     <string name="calc_result_discounted">할인 후 금액</string>
-    <string name="calc_convert_title">다른 통화로 보면</string>
     <string name="calc_save">저장</string>
     <string name="calc_saved_done">기록에 저장했습니다</string>
-    <string name="calc_memo_hint">메모 (선택)</string>
     <string name="calc_need_price">금액을 입력하면 바로 계산됩니다</string>
-    <string name="calc_rate_unavailable">환율 없음 — 환율 탭에서 새로고침</string>
-    <string name="calc_quick_discount">빠른 할인</string>
+    <string name="calc_extra_toggle_short">+추가할인</string>
+    <string name="calc_convert_line">환산: %1$s</string>
 
     <!-- 환율 탭 -->
-    <string name="fx_title">환율 계산기</string>
-    <string name="fx_from">보내는 금액</string>
-    <string name="fx_to">받는 금액</string>
-    <string name="fx_swap">⇅ 방향 바꾸기</string>
-    <string name="fx_refresh">↻ 환율 새로고침</string>
-    <string name="fx_refreshing">환율을 불러오는 중…</string>
-    <string name="fx_rates_title">오늘의 환율</string>
+    <string name="fx_title">환율 변환</string>
+    <string name="fx_from_currency">보내는 통화</string>
+    <string name="fx_to_currency">받는 통화</string>
+    <string name="fx_as_of">기준 시각: %1$s</string>
+    <string name="fx_offline_short">오프라인</string>
+    <string name="fx_pair_rate">* 1 %1$s = %2$s %3$s</string>
+    <string name="fx_rate_missing">환율 정보 없음</string>
+    <string name="fx_swap_desc">통화 바꾸기</string>
     <string name="fx_updated_at">최근 환율: %1$s</string>
     <string name="fx_offline_cached">오프라인 — 저장된 환율</string>
     <string name="fx_online">온라인</string>
     <string name="fx_no_rates">아직 환율이 없습니다. 새로고침을 눌러 주세요.</string>
     <string name="fx_rate_error">환율을 불러오지 못했습니다. 저장된 환율을 사용합니다.</string>
-    <string name="fx_100_jpy">100엔 = %1$s</string>
-    <string name="fx_1_usd">1달러 = %1$s</string>
-    <string name="fx_rate_generic">%1$s 1 = %2$s</string>
-    <string name="fx_invalid">—</string>
+    <string name="fx_refresh">↻ 환율 새로고침</string>
+    <string name="fx_refreshing">환율을 불러오는 중…</string>
+
+    <!-- 내장 키패드 -->
+    <string name="keypad_backspace">한 글자 지우기</string>
+    <string name="keypad_clear">전체 지우기</string>
+    <string name="keypad_operators">계산 기호 ＋－×÷＝</string>
+    <string name="keypad_cycle">입력 칸 바꾸기</string>
+    <string name="keypad_div_zero">0으로 나눌 수 없습니다</string>
+
+    <!-- 통화 선택 창 -->
+    <string name="currency_picker_title">통화</string>
+    <string name="currency_search_hint">통화 검색</string>
+    <string name="currency_edit_list">목록 편집</string>
+    <string name="currency_edit_done">완료</string>
+    <string name="currency_cancel">취소</string>
+    <string name="currency_edit_hint">체크해서 즐겨찾기에 고정합니다 (최소 2개)</string>
+    <string name="currency_section_favorites">즐겨찾기</string>
+    <string name="currency_section_all">모든 통화</string>
+    <string name="currency_help">이름이나 코드(JPY, KRW…)로 통화를 찾습니다. ‘목록 편집’에서 즐겨찾기를 체크하면 위쪽 빠른 목록에 고정됩니다.</string>
+    <string name="currency_search_empty">검색 결과가 없습니다</string>
 
     <!-- 기록 탭 -->
     <string name="history_title">계산 기록</string>
@@ -73,13 +88,13 @@
     <string name="lang_ko">한국어</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_en">English</string>
-    <string name="settings_currencies">사용할 통화</string>
-    <string name="settings_currencies_hint">계산과 환율에 함께 보여 줄 통화를 고릅니다 (최소 2개)</string>
+    <string name="settings_currencies">즐겨찾기 통화</string>
+    <string name="settings_currencies_hint">즐겨찾기 통화는 통화 선택 창 위쪽과 계산 탭의 환산 줄에 보입니다. 통화 선택 창의 ‘목록 편집’에서 바꿀 수 있습니다 (최소 2개)</string>
+    <string name="settings_currencies_count">전체 %1$s개 통화 사용 가능 · 즐겨찾기 %2$s개</string>
     <string name="settings_currency_update">↻ 통화 목록 업데이트 (GitHub)</string>
     <string name="settings_currency_updating">통화 목록을 불러오는 중…</string>
-    <string name="settings_currency_updated">통화 %1$s개를 불러왔습니다. 아래에서 켜 보세요.</string>
-    <string name="settings_currency_error">통화 목록을 불러오지 못했습니다. 기본 통화를 사용합니다.</string>
-    <string name="settings_extra_none">추가 통화 없음 — 위 버튼으로 불러오세요</string>
+    <string name="settings_currency_updated">통화 목록을 업데이트했습니다 (통화 %1$s개).</string>
+    <string name="settings_currency_error">통화 목록을 불러오지 못했습니다. 내장 통화 목록을 사용합니다.</string>
     <string name="settings_fx">환율</string>
     <string name="settings_tax_default">기본 세금 모드</string>
     <string name="settings_error_log">오류 로그</string>
@@ -106,5 +121,5 @@
     <string name="settings_update_install_opened">설치 화면을 열었습니다</string>
     <string name="settings_install_permission_needed">“알 수 없는 앱 설치”를 허용한 뒤 다시 눌러 주세요</string>
     <string name="settings_privacy_note">환율은 open.er-api.com, 통화·업데이트 목록은 GitHub에서만 받아옵니다. 입력한 금액과 기록은 휴대폰 안에만 저장됩니다.</string>
-    <string name="settings_currency_min_two">통화는 최소 2개를 켜 두어야 합니다</string>
+    <string name="settings_currency_min_two">통화는 최소 2개를 고정해 두어야 합니다</string>
 </resources>

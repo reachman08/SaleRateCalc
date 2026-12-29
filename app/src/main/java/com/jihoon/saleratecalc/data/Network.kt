@@ -24,7 +24,7 @@ object NetworkState {
     }
 }
 
-private const val USER_AGENT = "SaleRateCalc/1.0.0 (Android)"
+private const val USER_AGENT = "SaleRateCalc/1.1.0 (Android)"
 
 private fun readLimited(reader: Reader, maxChars: Int): String? {
     val buf = CharArray(8192)

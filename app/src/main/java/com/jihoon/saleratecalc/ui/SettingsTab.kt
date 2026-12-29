@@ -113,9 +113,9 @@ fun SettingsTab(state: UiState, vm: MainViewModel, onLanguageChanged: () -> Unit
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                state.allCurrencies.forEach { c ->
+                state.activeCurrencies.forEach { c ->
                     FilterChip(
-                        selected = c.code in state.activeCodes,
+                        selected = true,
                         onClick = { vm.toggleActiveCurrency(c.code) },
                         label = {
                             Text(
@@ -127,13 +127,15 @@ fun SettingsTab(state: UiState, vm: MainViewModel, onLanguageChanged: () -> Unit
                     )
                 }
             }
-            if (state.extraCurrencies.isEmpty()) {
-                Text(
-                    stringResource(R.string.settings_extra_none),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Text(
+                stringResource(
+                    R.string.settings_currencies_count,
+                    state.allCurrencies.size.toString(),
+                    state.activeCodes.size.toString()
+                ),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
                 OutlinedButton(
                     onClick = { vm.updateCurrencyList() },

@@ -17,6 +17,7 @@ import com.jihoon.saleratecalc.core.Currency
 import com.jihoon.saleratecalc.core.CurrencyJson
 import com.jihoon.saleratecalc.core.FxEngine
 import com.jihoon.saleratecalc.core.InputSanitizer
+import com.jihoon.saleratecalc.core.KeypadExpression
 import com.jihoon.saleratecalc.core.MoneyFormat
 import com.jihoon.saleratecalc.core.UpdateSecurity
 import com.jihoon.saleratecalc.data.FxApi
@@ -61,6 +62,12 @@ sealed interface UiEvent {
     data class ToastRes(@StringRes val resId: Int) : UiEvent
 }
 
+/** 환율 탭에서 지금 입력 중인 칸 */
+enum class FxField { FROM, TO }
+
+/** 계산 탭에서 지금 입력 중인 칸 */
+enum class CalcField { PRICE, DISCOUNT, EXTRA }
+
 /** 화면 전체가 구독하는 상태 한 묶음 */
 data class UiState(
     val loaded: Boolean = false,
@@ -75,7 +82,7 @@ data class UiState(
     val fxSessionOnline: Boolean = false,
     val fxRefreshing: Boolean = false,
     val fxError: Boolean = false,
-    // 계산 탭
+    // 계산 탭 (내장 키패드)
     val calcCurrency: String = "JPY",
     val calcPriceText: String = "",
     val calcDiscountText: String = "0",
@@ -83,11 +90,17 @@ data class UiState(
     val calcExtraText: String = "0",
     val calcTaxPercent: Int = 10,
     val calcMemo: String = "",
-    // 환율 탭 (양방향 변환기)
+    val calcActiveField: CalcField = CalcField.PRICE,
+    val calcShowOps: Boolean = false,
+    val calcReplaceOnNextDigit: Boolean = true,
+    // 환율 탭 (내장 키패드 변환기)
     val fxFrom: String = "JPY",
     val fxTo: String = "KRW",
     val fxFromText: String = "1000",
     val fxToText: String = "",
+    val fxActiveField: FxField = FxField.FROM,
+    val fxShowOps: Boolean = false,
+    val fxReplaceOnNextDigit: Boolean = true,
     // 설정 탭 상태
     val currencyUpdate: CurrencyUpdateStatus = CurrencyUpdateStatus.Idle,
     val crashLogText: String? = null,
@@ -101,11 +114,13 @@ data class UiState(
     val activeCurrencies: List<Currency> get() = activeCodes.map { currency(it) }
 }
 
-/** 화면과 테스트에서 함께 쓰는 계산 도우미: 현재 입력값으로 할인·세금 결과를 낸다. */
+/** 화면과 테스트에서 함께 쓰는 계산 도우미: 현재 입력값(수식 가능)으로 할인·세금 결과를 낸다. */
 fun computeCalcResult(s: UiState): CalcResult {
-    val price = MoneyFormat.parseAmount(s.calcPriceText) ?: 0.0
-    val d1 = s.calcDiscountText.toDoubleOrNull() ?: 0.0
-    val d2 = if (s.calcExtraEnabled) (s.calcExtraText.toDoubleOrNull() ?: 0.0) else 0.0
+    val price = KeypadExpression.evaluateNumber(s.calcPriceText) ?: 0.0
+    val d1 = (KeypadExpression.evaluateNumber(s.calcDiscountText) ?: 0.0).coerceIn(0.0, 100.0)
+    val d2 = if (s.calcExtraEnabled) {
+        (KeypadExpression.evaluateNumber(s.calcExtraText) ?: 0.0).coerceIn(0.0, 100.0)
+    } else 0.0
     return CalcEngine.compute(price, d1, d2, s.calcTaxPercent.toDouble())
 }
 
@@ -124,10 +139,23 @@ class MainViewModel(
     private var defaultsApplied = false
     private var autoRefreshTried = false
 
+    /** 앱에 내장된 전체 통화 목록 (ISO 4217 166개, 오프라인에서도 즉시 사용) */
+    private val bundledCurrencies: List<Currency> by lazy {
+        try {
+            getApplication<Application>().assets.open("currencies.json").bufferedReader(Charsets.UTF_8).use { reader ->
+                CurrencyJson.parse(reader.readText())
+            }.orEmpty()
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
+
     init {
         viewModelScope.launch {
             settingsRepo.settings.collect { s ->
-                val all = CurrencyJson.mergeWithBuiltIn(s.extraCurrencies)
+                val bundled = bundledCurrencies
+                // GitHub 에서 새로 받은 통화가 있으면 내장 목록보다 우선하고, 나머지는 내장 목록으로 채운다.
+                val all = CurrencyJson.mergeWithBuiltIn(s.extraCurrencies + bundled)
                 val validActive = s.activeCurrencyCodes.filter { code -> all.any { it.code == code } }
                 val active = if (validActive.size >= 2) validActive else BuiltInCurrencies.DEFAULT_ACTIVE
                 _state.update { cur ->
@@ -188,13 +216,160 @@ class MainViewModel(
         }
     }
 
-    // ───────────── 계산 탭 ─────────────
+    // ───────────── 계산 탭 (내장 키패드) ─────────────
 
     fun selectCalcCurrency(code: String) {
-        if (code !in _state.value.activeCodes) return
-        _state.update { it.copy(calcCurrency = code, calcPriceText = InputSanitizer.sanitizeAmount(it.calcPriceText, maxDecimals = _state.value.currency(code).decimals)) }
+        val s = _state.value
+        if (s.allCurrencies.none { it.code == code }) return
+        val maxDec = s.currency(code).decimals
+        _state.update {
+            it.copy(
+                calcCurrency = code,
+                calcPriceText = KeypadExpression.applyMaxDecimals(it.calcPriceText, maxDec)
+            )
+        }
     }
 
+    fun setCalcActiveField(field: CalcField) {
+        if (field == CalcField.EXTRA && !_state.value.calcExtraEnabled) return
+        _state.update { s ->
+            if (s.calcActiveField == field) s
+            else s.copy(calcActiveField = field, calcReplaceOnNextDigit = true)
+        }
+    }
+
+    /** ⇄ 키: 가격 → 할인율 → (추가 할인율) → 가격 순서로 입력 칸을 바꾼다 */
+    fun cycleCalcField() {
+        _state.update { s ->
+            val next = when (s.calcActiveField) {
+                CalcField.PRICE -> CalcField.DISCOUNT
+                CalcField.DISCOUNT -> if (s.calcExtraEnabled) CalcField.EXTRA else CalcField.PRICE
+                CalcField.EXTRA -> CalcField.PRICE
+            }
+            s.copy(
+                calcActiveField = next,
+                calcReplaceOnNextDigit = true,
+                calcShowOps = if (next == CalcField.PRICE) s.calcShowOps else false
+            )
+        }
+    }
+
+    private fun calcMaxDecimals(s: UiState, field: CalcField): Int = when (field) {
+        CalcField.PRICE -> s.currency(s.calcCurrency).decimals
+        CalcField.DISCOUNT, CalcField.EXTRA -> 1
+    }
+
+    private fun currentCalcExpr(s: UiState, field: CalcField): String = when (field) {
+        CalcField.PRICE -> s.calcPriceText
+        CalcField.DISCOUNT -> s.calcDiscountText
+        CalcField.EXTRA -> s.calcExtraText
+    }
+
+    private fun applyCalcExpr(field: CalcField, expr: String, replaceArmed: Boolean) {
+        _state.update { s ->
+            when (field) {
+                CalcField.PRICE -> s.copy(calcPriceText = expr, calcReplaceOnNextDigit = replaceArmed)
+                CalcField.DISCOUNT -> s.copy(calcDiscountText = expr, calcReplaceOnNextDigit = replaceArmed)
+                CalcField.EXTRA -> s.copy(calcExtraText = expr, calcReplaceOnNextDigit = replaceArmed)
+            }
+        }
+    }
+
+    private fun clampForField(field: CalcField, expr: String): String =
+        if (field == CalcField.PRICE) expr else KeypadExpression.clampToMax(expr, 100.0)
+
+    fun onCalcDigit(digit: Char) {
+        val s = _state.value
+        val field = s.calcActiveField
+        val base = if (s.calcReplaceOnNextDigit) "" else currentCalcExpr(s, field)
+        val next = KeypadExpression.appendDigit(base, digit, calcMaxDecimals(s, field))
+        applyCalcExpr(field, clampForField(field, next), replaceArmed = false)
+    }
+
+    fun onCalcDoubleZero() {
+        val s = _state.value
+        val field = s.calcActiveField
+        val base = if (s.calcReplaceOnNextDigit) "" else currentCalcExpr(s, field)
+        val next = KeypadExpression.appendDoubleZero(base, calcMaxDecimals(s, field))
+        applyCalcExpr(field, clampForField(field, next), replaceArmed = false)
+    }
+
+    fun onCalcDot() {
+        val s = _state.value
+        val field = s.calcActiveField
+        val base = if (s.calcReplaceOnNextDigit) "" else currentCalcExpr(s, field)
+        val next = KeypadExpression.appendDecimal(base, calcMaxDecimals(s, field))
+        applyCalcExpr(field, clampForField(field, next), replaceArmed = false)
+    }
+
+    fun onCalcBackspace() {
+        val s = _state.value
+        val field = s.calcActiveField
+        val next = KeypadExpression.backspace(currentCalcExpr(s, field))
+        applyCalcExpr(field, clampForField(field, next), replaceArmed = false)
+    }
+
+    fun onCalcClear() {
+        val s = _state.value
+        applyCalcExpr(s.calcActiveField, "", replaceArmed = false)
+    }
+
+    /** ＋－×÷＝ 키: 연산 기호 줄을 여닫고, 할인율 칸에 있었다면 가격 칸으로 옮긴다. */
+    fun toggleCalcOps() {
+        _state.update { s ->
+            val opening = !s.calcShowOps
+            if (opening && s.calcActiveField != CalcField.PRICE) {
+                s.copy(calcShowOps = true, calcActiveField = CalcField.PRICE, calcReplaceOnNextDigit = true)
+            } else {
+                s.copy(calcShowOps = opening)
+            }
+        }
+    }
+
+    /** 연산 기호는 가격 칸에서만 쓴다 (1200 + 800 처럼 여러 상품 가격 합산) */
+    fun onCalcOperator(op: Char) {
+        val s = _state.value
+        // ‘=’ 로 결과가 나온 뒤에도 그 값에 이어서 계산할 수 있게, 지금 보이는 값을 그대로 이어 붙인다.
+        val expr = KeypadExpression.appendOperator(s.calcPriceText, op)
+        if (expr.isEmpty()) return
+        _state.update {
+            it.copy(
+                calcPriceText = expr,
+                calcActiveField = CalcField.PRICE,
+                calcShowOps = true,
+                calcReplaceOnNextDigit = false
+            )
+        }
+    }
+
+    fun onCalcEquals() {
+        val s = _state.value
+        if (s.calcActiveField != CalcField.PRICE) {
+            _state.update { it.copy(calcShowOps = false) }
+            return
+        }
+        when (val result = KeypadExpression.evaluate(s.calcPriceText)) {
+            is KeypadExpression.EvalResult.Value -> {
+                val maxDec = s.currency(s.calcCurrency).decimals
+                val text = KeypadExpression.applyMaxDecimals(
+                    KeypadExpression.formatPlain(result.value, maxOf(2, maxDec)),
+                    maxDec
+                )
+                _state.update {
+                    it.copy(
+                        calcPriceText = text,
+                        calcShowOps = false,
+                        calcReplaceOnNextDigit = true
+                    )
+                }
+            }
+            KeypadExpression.EvalResult.DivisionByZero ->
+                _events.tryEmit(UiEvent.ToastRes(R.string.keypad_div_zero))
+            else -> _state.update { it.copy(calcShowOps = false) }
+        }
+    }
+
+    // 기존 입력 API(직접 입력용) — 남겨 두어도 무해하며 필요하면 그대로 동작한다.
     fun onCalcPriceChange(raw: String) {
         val s = _state.value
         val maxDec = s.currency(s.calcCurrency).decimals
@@ -207,16 +382,32 @@ class MainViewModel(
     }
 
     fun setCalcDiscountValue(value: Double) {
-        _state.update { it.copy(calcDiscountText = MoneyFormat.formatPercent(value.coerceIn(0.0, 100.0))) }
+        _state.update {
+            it.copy(
+                calcDiscountText = MoneyFormat.formatPercent(value.coerceIn(0.0, 100.0)),
+                calcReplaceOnNextDigit = if (it.calcActiveField == CalcField.DISCOUNT) true else it.calcReplaceOnNextDigit
+            )
+        }
     }
 
     fun toggleExtraDiscount() {
         _state.update { s ->
             val next = !s.calcExtraEnabled
-            s.copy(
-                calcExtraEnabled = next,
-                calcExtraText = if (next && s.calcExtraText.isBlank()) "0" else s.calcExtraText
-            )
+            if (next) {
+                s.copy(
+                    calcExtraEnabled = true,
+                    calcExtraText = if (s.calcExtraText.isBlank()) "0" else s.calcExtraText,
+                    calcActiveField = CalcField.EXTRA,
+                    calcReplaceOnNextDigit = true,
+                    calcShowOps = false
+                )
+            } else {
+                s.copy(
+                    calcExtraEnabled = false,
+                    calcActiveField = if (s.calcActiveField == CalcField.EXTRA) CalcField.PRICE else s.calcActiveField,
+                    calcReplaceOnNextDigit = true
+                )
+            }
         }
     }
 
@@ -239,7 +430,7 @@ class MainViewModel(
     /** 1탭 저장: 메모가 비어 있으면 자동 라벨로 기록에 저장한다. */
     fun saveCalc() {
         val s = _state.value
-        val price = MoneyFormat.parseAmount(s.calcPriceText) ?: return
+        val price = KeypadExpression.evaluateNumber(s.calcPriceText) ?: return
         if (price <= 0.0) return
         val result = computeCalcResult(s)
         val cur = s.currency(s.calcCurrency)
@@ -252,12 +443,12 @@ class MainViewModel(
         val label = s.calcMemo.trim().ifEmpty { autoLabel }
         viewModelScope.launch {
             historyRepo.save(label, System.currentTimeMillis(), s.calcCurrency, result, conversions)
-            _state.update { it.copy(calcMemo = "") }
+            _state.update { it.copy(calcMemo = "", calcReplaceOnNextDigit = true) }
             _events.tryEmit(UiEvent.ToastRes(R.string.calc_saved_done))
         }
     }
 
-    // ───────────── 환율 탭 ─────────────
+    // ───────────── 환율 탭 (내장 키패드 변환기) ─────────────
 
     fun refreshRates(silent: Boolean = false) {
         if (_state.value.fxRefreshing) return
@@ -278,7 +469,7 @@ class MainViewModel(
                         fxError = false
                     )
                 }
-                recomputeFxForward()
+                recomputeFxActive()
             } else {
                 _state.update { it.copy(fxRefreshing = false, fxSessionOnline = false, fxError = true) }
                 if (!silent) _events.tryEmit(UiEvent.ToastRes(R.string.fx_rate_error))
@@ -286,6 +477,91 @@ class MainViewModel(
         }
     }
 
+    fun setFxActiveField(field: FxField) {
+        _state.update { s ->
+            if (s.fxActiveField == field) s
+            else s.copy(fxActiveField = field, fxReplaceOnNextDigit = true)
+        }
+    }
+
+    private fun fxMaxDecimals(s: UiState, field: FxField): Int =
+        s.currency(if (field == FxField.FROM) s.fxFrom else s.fxTo).decimals
+
+    private fun currentFxExpr(s: UiState, field: FxField): String =
+        if (field == FxField.FROM) s.fxFromText else s.fxToText
+
+    private fun applyFxExpr(field: FxField, expr: String, replaceArmed: Boolean) {
+        _state.update { s ->
+            if (field == FxField.FROM) s.copy(fxFromText = expr, fxReplaceOnNextDigit = replaceArmed)
+            else s.copy(fxToText = expr, fxReplaceOnNextDigit = replaceArmed)
+        }
+        if (field == FxField.FROM) recomputeFxForward() else recomputeFxBackward()
+    }
+
+    fun onFxDigit(digit: Char) {
+        val s = _state.value
+        val field = s.fxActiveField
+        val base = if (s.fxReplaceOnNextDigit) "" else currentFxExpr(s, field)
+        applyFxExpr(field, KeypadExpression.appendDigit(base, digit, fxMaxDecimals(s, field)), replaceArmed = false)
+    }
+
+    fun onFxDoubleZero() {
+        val s = _state.value
+        val field = s.fxActiveField
+        val base = if (s.fxReplaceOnNextDigit) "" else currentFxExpr(s, field)
+        applyFxExpr(field, KeypadExpression.appendDoubleZero(base, fxMaxDecimals(s, field)), replaceArmed = false)
+    }
+
+    fun onFxDot() {
+        val s = _state.value
+        val field = s.fxActiveField
+        val base = if (s.fxReplaceOnNextDigit) "" else currentFxExpr(s, field)
+        applyFxExpr(field, KeypadExpression.appendDecimal(base, fxMaxDecimals(s, field)), replaceArmed = false)
+    }
+
+    fun onFxBackspace() {
+        val s = _state.value
+        val field = s.fxActiveField
+        applyFxExpr(field, KeypadExpression.backspace(currentFxExpr(s, field)), replaceArmed = false)
+    }
+
+    fun onFxClear() {
+        val s = _state.value
+        applyFxExpr(s.fxActiveField, "", replaceArmed = false)
+    }
+
+    fun toggleFxOps() {
+        _state.update { it.copy(fxShowOps = !it.fxShowOps) }
+    }
+
+    fun onFxOperator(op: Char) {
+        val s = _state.value
+        val field = s.fxActiveField
+        val expr = KeypadExpression.appendOperator(currentFxExpr(s, field), op)
+        if (expr.isEmpty()) return
+        applyFxExpr(field, expr, replaceArmed = false)
+    }
+
+    fun onFxEquals() {
+        val s = _state.value
+        val field = s.fxActiveField
+        when (val result = KeypadExpression.evaluate(currentFxExpr(s, field))) {
+            is KeypadExpression.EvalResult.Value -> {
+                val maxDec = fxMaxDecimals(s, field)
+                val text = KeypadExpression.applyMaxDecimals(
+                    KeypadExpression.formatPlain(result.value, maxOf(2, maxDec)),
+                    maxDec
+                )
+                _state.update { it.copy(fxShowOps = false) }
+                applyFxExpr(field, text, replaceArmed = true)
+            }
+            KeypadExpression.EvalResult.DivisionByZero ->
+                _events.tryEmit(UiEvent.ToastRes(R.string.keypad_div_zero))
+            else -> _state.update { it.copy(fxShowOps = false) }
+        }
+    }
+
+    // 기존 직접 입력 API (호환용)
     fun onFxFromChange(raw: String) {
         val s = _state.value
         val dec = s.currency(s.fxFrom).decimals
@@ -304,47 +580,91 @@ class MainViewModel(
 
     fun setFxFrom(code: String) {
         val s = _state.value
-        if (code !in s.activeCodes || code == s.fxFrom) return
+        if (s.allCurrencies.none { it.code == code } || code == s.fxFrom) return
         if (code == s.fxTo) {
-            _state.update { it.copy(fxFrom = code, fxTo = s.fxFrom, fxFromText = s.fxToText, fxToText = s.fxFromText) }
+            _state.update {
+                it.copy(
+                    fxFrom = code,
+                    fxTo = s.fxFrom,
+                    fxFromText = s.fxToText,
+                    fxToText = s.fxFromText,
+                    fxReplaceOnNextDigit = true
+                )
+            }
         } else {
-            _state.update { it.copy(fxFrom = code) }
+            val maxDec = s.currency(code).decimals
+            _state.update {
+                it.copy(
+                    fxFrom = code,
+                    fxFromText = KeypadExpression.applyMaxDecimals(s.fxFromText, maxDec)
+                )
+            }
         }
-        recomputeFxForward()
+        recomputeFxActive()
     }
 
     fun setFxTo(code: String) {
         val s = _state.value
-        if (code !in s.activeCodes || code == s.fxTo) return
+        if (s.allCurrencies.none { it.code == code } || code == s.fxTo) return
         if (code == s.fxFrom) {
-            _state.update { it.copy(fxTo = code, fxFrom = s.fxTo, fxFromText = s.fxToText, fxToText = s.fxFromText) }
+            _state.update {
+                it.copy(
+                    fxTo = code,
+                    fxFrom = s.fxTo,
+                    fxFromText = s.fxToText,
+                    fxToText = s.fxFromText,
+                    fxReplaceOnNextDigit = true
+                )
+            }
         } else {
-            _state.update { it.copy(fxTo = code) }
+            val maxDec = s.currency(code).decimals
+            _state.update {
+                it.copy(
+                    fxTo = code,
+                    fxToText = KeypadExpression.applyMaxDecimals(s.fxToText, maxDec)
+                )
+            }
         }
-        recomputeFxForward()
+        recomputeFxActive()
     }
 
     fun swapFx() {
         _state.update { s ->
-            s.copy(fxFrom = s.fxTo, fxTo = s.fxFrom, fxFromText = s.fxToText, fxToText = s.fxFromText)
+            s.copy(
+                fxFrom = s.fxTo,
+                fxTo = s.fxFrom,
+                fxFromText = s.fxToText,
+                fxToText = s.fxFromText,
+                fxReplaceOnNextDigit = true
+            )
         }
-        recomputeFxForward()
+        recomputeFxActive()
+    }
+
+    private fun recomputeFxActive() {
+        if (_state.value.fxActiveField == FxField.FROM) recomputeFxForward() else recomputeFxBackward()
     }
 
     private fun recomputeFxForward() {
         _state.update { s ->
-            val amount = MoneyFormat.parseAmount(s.fxFromText) ?: 0.0
-            val converted = FxEngine.convert(amount, s.fxFrom, s.fxTo, s.rates)
-            val text = converted?.let { MoneyFormat.formatNumber(it, s.currency(s.fxTo).decimals) } ?: ""
+            val amount = KeypadExpression.evaluateNumber(s.fxFromText)
+            val text = if (amount == null) "" else {
+                FxEngine.convert(amount, s.fxFrom, s.fxTo, s.rates)
+                    ?.let { MoneyFormat.formatNumber(it, s.currency(s.fxTo).decimals).replace(",", "") }
+                    ?: ""
+            }
             s.copy(fxToText = text)
         }
     }
 
     private fun recomputeFxBackward() {
         _state.update { s ->
-            val amount = MoneyFormat.parseAmount(s.fxToText) ?: 0.0
-            val converted = FxEngine.convert(amount, s.fxTo, s.fxFrom, s.rates)
-            val text = converted?.let { MoneyFormat.formatNumber(it, s.currency(s.fxFrom).decimals) } ?: ""
+            val amount = KeypadExpression.evaluateNumber(s.fxToText)
+            val text = if (amount == null) "" else {
+                FxEngine.convert(amount, s.fxTo, s.fxFrom, s.rates)
+                    ?.let { MoneyFormat.formatNumber(it, s.currency(s.fxFrom).decimals).replace(",", "") }
+                    ?: ""
+            }
             s.copy(fxFromText = text)
         }
     }
@@ -382,6 +702,7 @@ class MainViewModel(
         viewModelScope.launch { settingsRepo.setDefaultTaxPercent(percent) }
     }
 
+    /** 통화 선택 창의 ‘목록 편집’·설정의 즐겨찾기: 통화를 고정/해제한다 (최소 2개 유지) */
     fun toggleActiveCurrency(code: String) {
         val s = _state.value
         if (s.allCurrencies.none { it.code == code }) return
@@ -396,21 +717,8 @@ class MainViewModel(
             next.add(code)
         }
         val ordered = s.allCurrencies.map { it.code }.filter { it in next }
-        _state.update { cur -> normalizeSelections(cur.copy(activeCodes = ordered)) }
+        _state.update { cur -> cur.copy(activeCodes = ordered) }
         viewModelScope.launch { settingsRepo.setActiveCurrencyCodes(ordered) }
-    }
-
-    private fun normalizeSelections(s: UiState): UiState {
-        val active = s.activeCodes
-        if (active.size < 2) return s
-        var calcCur = s.calcCurrency
-        if (calcCur !in active) calcCur = active.first()
-        var fxFrom = s.fxFrom
-        var fxTo = s.fxTo
-        if (fxFrom !in active) fxFrom = active.first()
-        if (fxTo !in active || fxTo == fxFrom) fxTo = active.firstOrNull { it != fxFrom } ?: fxFrom
-        if (calcCur == s.calcCurrency && fxFrom == s.fxFrom && fxTo == s.fxTo) return s
-        return s.copy(calcCurrency = calcCur, fxFrom = fxFrom, fxTo = fxTo)
     }
 
     fun updateCurrencyList() {

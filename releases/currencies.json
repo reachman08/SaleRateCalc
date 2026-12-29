@@ -1,15 +1,1508 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-29T13:40:00+09:00",
-  "note": "SaleRateCalc 추가 통화 목록 — 기본 내장 KRW/USD/JPY 외에 설정 > 사용할 통화에서 켜서 사용합니다.",
+  "version": 2,
+  "updatedAt": "2026-12-29T14:05:00+09:00",
+  "note": "SaleRateCalc 전체 통화 목록 — ISO 4217 / open.er-api.com 기준 166개 통화. 기본 내장 KRW/USD/JPY 외 모든 통화는 앱에 내장되어 오프라인에서도 즉시 쓸 수 있고, 설정 > 통화 목록 업데이트(GitHub)로 최신 목록을 다시 받습니다.",
   "currencies": [
-    { "code": "EUR", "symbol": "€", "nameKo": "유로", "nameJa": "ユーロ", "nameEn": "Euro", "decimals": 2, "flag": "🇪🇺" },
-    { "code": "GBP", "symbol": "£", "nameKo": "영국 파운드", "nameJa": "英ポンド", "nameEn": "British Pound", "decimals": 2, "flag": "🇬🇧" },
-    { "code": "CNY", "symbol": "CN¥", "nameKo": "중국 위안", "nameJa": "中国人民元", "nameEn": "Chinese Yuan", "decimals": 2, "flag": "🇨🇳" },
-    { "code": "TWD", "symbol": "NT$", "nameKo": "대만 달러", "nameJa": "台湾ドル", "nameEn": "Taiwan Dollar", "decimals": 2, "flag": "🇹🇼" },
-    { "code": "THB", "symbol": "฿", "nameKo": "태국 바트", "nameJa": "タイバーツ", "nameEn": "Thai Baht", "decimals": 2, "flag": "🇹🇭" },
-    { "code": "VND", "symbol": "₫", "nameKo": "베트남 동", "nameJa": "ベトナムドン", "nameEn": "Vietnamese Dong", "decimals": 0, "flag": "🇻🇳" },
-    { "code": "CAD", "symbol": "C$", "nameKo": "캐나다 달러", "nameJa": "カナダドル", "nameEn": "Canadian Dollar", "decimals": 2, "flag": "🇨🇦" },
-    { "code": "AUD", "symbol": "A$", "nameKo": "호주 달러", "nameJa": "豪ドル", "nameEn": "Australian Dollar", "decimals": 2, "flag": "🇦🇺" }
+    {
+      "code": "AED",
+      "symbol": "Dh",
+      "nameKo": "아랍에미리트 디르함",
+      "nameJa": "アラブ首長国連邦ディルハム",
+      "nameEn": "United Arab Emirates Dirham",
+      "decimals": 2,
+      "flag": "🇦🇪"
+    },
+    {
+      "code": "AFN",
+      "symbol": "؋",
+      "nameKo": "아프가니스탄 아프가니",
+      "nameJa": "アフガニスタン アフガニー",
+      "nameEn": "Afghan Afghani",
+      "decimals": 2,
+      "flag": "🇦🇫"
+    },
+    {
+      "code": "ALL",
+      "symbol": "L",
+      "nameKo": "알바니아 레크",
+      "nameJa": "アルバニア レク",
+      "nameEn": "Albanian Lek",
+      "decimals": 2,
+      "flag": "🇦🇱"
+    },
+    {
+      "code": "AMD",
+      "symbol": "֏",
+      "nameKo": "아르메니아 드람",
+      "nameJa": "アルメニア ドラム",
+      "nameEn": "Armenian Dram",
+      "decimals": 2,
+      "flag": "🇦🇲"
+    },
+    {
+      "code": "ANG",
+      "symbol": "ƒ",
+      "nameKo": "네덜란드령 안틸레스 길더",
+      "nameJa": "オランダ領アンティル ギルダー",
+      "nameEn": "Netherlands Antillean Guilder",
+      "decimals": 2,
+      "flag": "🇨🇼"
+    },
+    {
+      "code": "AOA",
+      "symbol": "Kz",
+      "nameKo": "앙골라 콴자",
+      "nameJa": "アンゴラ クワンザ",
+      "nameEn": "Angolan Kwanza",
+      "decimals": 2,
+      "flag": "🇦🇴"
+    },
+    {
+      "code": "ARS",
+      "symbol": "$",
+      "nameKo": "아르헨티나 페소",
+      "nameJa": "アルゼンチン ペソ",
+      "nameEn": "Argentine Peso",
+      "decimals": 2,
+      "flag": "🇦🇷"
+    },
+    {
+      "code": "AUD",
+      "symbol": "A$",
+      "nameKo": "호주 달러",
+      "nameJa": "オーストラリア ドル",
+      "nameEn": "Australian Dollar",
+      "decimals": 2,
+      "flag": "🇦🇺"
+    },
+    {
+      "code": "AWG",
+      "symbol": "ƒ",
+      "nameKo": "아루바 플로린",
+      "nameJa": "アルバ フロリン",
+      "nameEn": "Aruban Florin",
+      "decimals": 2,
+      "flag": "🇦🇼"
+    },
+    {
+      "code": "AZN",
+      "symbol": "₼",
+      "nameKo": "아제르바이잔 마나트",
+      "nameJa": "アゼルバイジャン マナト",
+      "nameEn": "Azerbaijani Manat",
+      "decimals": 2,
+      "flag": "🇦🇿"
+    },
+    {
+      "code": "BAM",
+      "symbol": "KM",
+      "nameKo": "보스니아 헤르체고비나 태환 마르크",
+      "nameJa": "ボスニア・ヘルツェゴビナ 兌換マルク",
+      "nameEn": "Bosnia-Herzegovina Convertible Mark",
+      "decimals": 2,
+      "flag": "🇧🇦"
+    },
+    {
+      "code": "BBD",
+      "symbol": "Bds$",
+      "nameKo": "바베이도스 달러",
+      "nameJa": "バルバドス ドル",
+      "nameEn": "Barbadian Dollar",
+      "decimals": 2,
+      "flag": "🇧🇧"
+    },
+    {
+      "code": "BDT",
+      "symbol": "৳",
+      "nameKo": "방글라데시 타카",
+      "nameJa": "バングラデシュ タカ",
+      "nameEn": "Bangladeshi Taka",
+      "decimals": 2,
+      "flag": "🇧🇩"
+    },
+    {
+      "code": "BGN",
+      "symbol": "лв",
+      "nameKo": "불가리아 레프",
+      "nameJa": "ブルガリア 新レフ",
+      "nameEn": "Bulgarian Lev",
+      "decimals": 2,
+      "flag": "🇧🇬"
+    },
+    {
+      "code": "BHD",
+      "symbol": "BD",
+      "nameKo": "바레인 디나르",
+      "nameJa": "バーレーン ディナール",
+      "nameEn": "Bahraini Dinar",
+      "decimals": 3,
+      "flag": "🇧🇭"
+    },
+    {
+      "code": "BIF",
+      "symbol": "FBu",
+      "nameKo": "부룬디 프랑",
+      "nameJa": "ブルンジ フラン",
+      "nameEn": "Burundian Franc",
+      "decimals": 0,
+      "flag": "🇧🇮"
+    },
+    {
+      "code": "BMD",
+      "symbol": "BD$",
+      "nameKo": "버뮤다 달러",
+      "nameJa": "バミューダ ドル",
+      "nameEn": "Bermudan Dollar",
+      "decimals": 2,
+      "flag": "🇧🇲"
+    },
+    {
+      "code": "BND",
+      "symbol": "B$",
+      "nameKo": "브루나이 달러",
+      "nameJa": "ブルネイ ドル",
+      "nameEn": "Brunei Dollar",
+      "decimals": 2,
+      "flag": "🇧🇳"
+    },
+    {
+      "code": "BOB",
+      "symbol": "Bs",
+      "nameKo": "볼리비아노",
+      "nameJa": "ボリビア ボリビアーノ",
+      "nameEn": "Bolivian Boliviano",
+      "decimals": 2,
+      "flag": "🇧🇴"
+    },
+    {
+      "code": "BRL",
+      "symbol": "R$",
+      "nameKo": "브라질 레알",
+      "nameJa": "ブラジル レアル",
+      "nameEn": "Brazilian Real",
+      "decimals": 2,
+      "flag": "🇧🇷"
+    },
+    {
+      "code": "BSD",
+      "symbol": "B$",
+      "nameKo": "바하마 달러",
+      "nameJa": "バハマ ドル",
+      "nameEn": "Bahamian Dollar",
+      "decimals": 2,
+      "flag": "🇧🇸"
+    },
+    {
+      "code": "BTN",
+      "symbol": "Nu.",
+      "nameKo": "부탄 눌투눔",
+      "nameJa": "ブータン ニュルタム",
+      "nameEn": "Bhutanese Ngultrum",
+      "decimals": 2,
+      "flag": "🇧🇹"
+    },
+    {
+      "code": "BWP",
+      "symbol": "P",
+      "nameKo": "보츠와나 폴라",
+      "nameJa": "ボツワナ プラ",
+      "nameEn": "Botswanan Pula",
+      "decimals": 2,
+      "flag": "🇧🇼"
+    },
+    {
+      "code": "BYN",
+      "symbol": "Br",
+      "nameKo": "벨라루스 루블",
+      "nameJa": "ベラルーシ ルーブル",
+      "nameEn": "Belarusian Ruble",
+      "decimals": 2,
+      "flag": "🇧🇾"
+    },
+    {
+      "code": "BZD",
+      "symbol": "BZ$",
+      "nameKo": "벨리즈 달러",
+      "nameJa": "ベリーズ ドル",
+      "nameEn": "Belize Dollar",
+      "decimals": 2,
+      "flag": "🇧🇿"
+    },
+    {
+      "code": "CAD",
+      "symbol": "CA$",
+      "nameKo": "캐나다 달러",
+      "nameJa": "カナダ ドル",
+      "nameEn": "Canadian Dollar",
+      "decimals": 2,
+      "flag": "🇨🇦"
+    },
+    {
+      "code": "CDF",
+      "symbol": "FC",
+      "nameKo": "콩고 프랑",
+      "nameJa": "コンゴ フラン",
+      "nameEn": "Congolese Franc",
+      "decimals": 2,
+      "flag": "🇨🇩"
+    },
+    {
+      "code": "CHF",
+      "symbol": "Fr",
+      "nameKo": "스위스 프랑",
+      "nameJa": "スイス フラン",
+      "nameEn": "Swiss Franc",
+      "decimals": 2,
+      "flag": "🇨🇭"
+    },
+    {
+      "code": "CLF",
+      "symbol": "UF",
+      "nameKo": "칠레 UF",
+      "nameJa": "チリ UF",
+      "nameEn": "Chilean Unit of Account (UF)",
+      "decimals": 0,
+      "flag": "🇨🇱"
+    },
+    {
+      "code": "CLP",
+      "symbol": "$",
+      "nameKo": "칠레 페소",
+      "nameJa": "チリ ペソ",
+      "nameEn": "Chilean Peso",
+      "decimals": 0,
+      "flag": "🇨🇱"
+    },
+    {
+      "code": "CNH",
+      "symbol": "CN¥",
+      "nameKo": "중국 위안화(역외)",
+      "nameJa": "中国人民元（オフショア）",
+      "nameEn": "Chinese Yuan (Offshore)",
+      "decimals": 2,
+      "region": "CN",
+      "flag": "🇨🇳"
+    },
+    {
+      "code": "CNY",
+      "symbol": "CN¥",
+      "nameKo": "중국 위안",
+      "nameJa": "中国人民元",
+      "nameEn": "Chinese Yuan",
+      "decimals": 2,
+      "flag": "🇨🇳"
+    },
+    {
+      "code": "COP",
+      "symbol": "$",
+      "nameKo": "콜롬비아 페소",
+      "nameJa": "コロンビア ペソ",
+      "nameEn": "Colombian Peso",
+      "decimals": 2,
+      "flag": "🇨🇴"
+    },
+    {
+      "code": "CRC",
+      "symbol": "₡",
+      "nameKo": "코스타리카 콜론",
+      "nameJa": "コスタリカ コロン",
+      "nameEn": "Costa Rican Colón",
+      "decimals": 2,
+      "flag": "🇨🇷"
+    },
+    {
+      "code": "CUP",
+      "symbol": "$",
+      "nameKo": "쿠바 페소",
+      "nameJa": "キューバ ペソ",
+      "nameEn": "Cuban Peso",
+      "decimals": 2,
+      "flag": "🇨🇺"
+    },
+    {
+      "code": "CVE",
+      "symbol": "$",
+      "nameKo": "카보베르데 에스쿠도",
+      "nameJa": "カーボベルデ エスクード",
+      "nameEn": "Cape Verdean Escudo",
+      "decimals": 2,
+      "flag": "🇨🇻"
+    },
+    {
+      "code": "CZK",
+      "symbol": "Kč",
+      "nameKo": "체코 공화국 코루나",
+      "nameJa": "チェコ コルナ",
+      "nameEn": "Czech Koruna",
+      "decimals": 2,
+      "flag": "🇨🇿"
+    },
+    {
+      "code": "DJF",
+      "symbol": "Fdj",
+      "nameKo": "지부티 프랑",
+      "nameJa": "ジブチ フラン",
+      "nameEn": "Djiboutian Franc",
+      "decimals": 0,
+      "flag": "🇩🇯"
+    },
+    {
+      "code": "DKK",
+      "symbol": "kr",
+      "nameKo": "덴마크 크로네",
+      "nameJa": "デンマーク クローネ",
+      "nameEn": "Danish Krone",
+      "decimals": 2,
+      "flag": "🇩🇰"
+    },
+    {
+      "code": "DOP",
+      "symbol": "RD$",
+      "nameKo": "도미니카 페소",
+      "nameJa": "ドミニカ ペソ",
+      "nameEn": "Dominican Peso",
+      "decimals": 2,
+      "flag": "🇩🇴"
+    },
+    {
+      "code": "DZD",
+      "symbol": "DA",
+      "nameKo": "알제리 디나르",
+      "nameJa": "アルジェリア ディナール",
+      "nameEn": "Algerian Dinar",
+      "decimals": 2,
+      "flag": "🇩🇿"
+    },
+    {
+      "code": "EGP",
+      "symbol": "E£",
+      "nameKo": "이집트 파운드",
+      "nameJa": "エジプト ポンド",
+      "nameEn": "Egyptian Pound",
+      "decimals": 2,
+      "flag": "🇪🇬"
+    },
+    {
+      "code": "ERN",
+      "symbol": "Nfk",
+      "nameKo": "에리트리아 나크파",
+      "nameJa": "エリトリア ナクファ",
+      "nameEn": "Eritrean Nakfa",
+      "decimals": 2,
+      "flag": "🇪🇷"
+    },
+    {
+      "code": "ETB",
+      "symbol": "Br",
+      "nameKo": "에티오피아 비르",
+      "nameJa": "エチオピア ブル",
+      "nameEn": "Ethiopian Birr",
+      "decimals": 2,
+      "flag": "🇪🇹"
+    },
+    {
+      "code": "EUR",
+      "symbol": "€",
+      "nameKo": "유로",
+      "nameJa": "ユーロ",
+      "nameEn": "Euro",
+      "decimals": 2,
+      "flag": "🇪🇺"
+    },
+    {
+      "code": "FJD",
+      "symbol": "FJ$",
+      "nameKo": "피지 달러",
+      "nameJa": "フィジー ドル",
+      "nameEn": "Fijian Dollar",
+      "decimals": 2,
+      "flag": "🇫🇯"
+    },
+    {
+      "code": "FKP",
+      "symbol": "£",
+      "nameKo": "포클랜드제도 파운드",
+      "nameJa": "フォークランド（マルビナス）諸島 ポンド",
+      "nameEn": "Falkland Islands Pound",
+      "decimals": 2,
+      "flag": "🇫🇰"
+    },
+    {
+      "code": "FOK",
+      "symbol": "kr",
+      "nameKo": "페로제도 크로나",
+      "nameJa": "フェロー クローナ",
+      "nameEn": "Faroese Króna",
+      "decimals": 2,
+      "region": "FO",
+      "flag": "🇫🇴"
+    },
+    {
+      "code": "GBP",
+      "symbol": "£",
+      "nameKo": "영국 파운드",
+      "nameJa": "英ポンド",
+      "nameEn": "British Pound",
+      "decimals": 2,
+      "flag": "🇬🇧"
+    },
+    {
+      "code": "GEL",
+      "symbol": "₾",
+      "nameKo": "조지아 라리",
+      "nameJa": "ジョージア ラリ",
+      "nameEn": "Georgian Lari",
+      "decimals": 2,
+      "flag": "🇬🇪"
+    },
+    {
+      "code": "GGP",
+      "symbol": "£",
+      "nameKo": "건지 파운드",
+      "nameJa": "ガーンジー ポンド",
+      "nameEn": "Guernsey Pound",
+      "decimals": 2,
+      "region": "GG",
+      "flag": "🇬🇬"
+    },
+    {
+      "code": "GHS",
+      "symbol": "₵",
+      "nameKo": "가나 시디",
+      "nameJa": "ガーナ セディ",
+      "nameEn": "Ghanaian Cedi",
+      "decimals": 2,
+      "flag": "🇬🇭"
+    },
+    {
+      "code": "GIP",
+      "symbol": "£",
+      "nameKo": "지브롤터 파운드",
+      "nameJa": "ジブラルタル ポンド",
+      "nameEn": "Gibraltar Pound",
+      "decimals": 2,
+      "flag": "🇬🇮"
+    },
+    {
+      "code": "GMD",
+      "symbol": "D",
+      "nameKo": "감비아 달라시",
+      "nameJa": "ガンビア ダラシ",
+      "nameEn": "Gambian Dalasi",
+      "decimals": 2,
+      "flag": "🇬🇲"
+    },
+    {
+      "code": "GNF",
+      "symbol": "FG",
+      "nameKo": "기니 프랑",
+      "nameJa": "ギニア フラン",
+      "nameEn": "Guinean Franc",
+      "decimals": 0,
+      "flag": "🇬🇳"
+    },
+    {
+      "code": "GTQ",
+      "symbol": "Q",
+      "nameKo": "과테말라 케트살",
+      "nameJa": "グアテマラ ケツァル",
+      "nameEn": "Guatemalan Quetzal",
+      "decimals": 2,
+      "flag": "🇬🇹"
+    },
+    {
+      "code": "GYD",
+      "symbol": "G$",
+      "nameKo": "가이아나 달러",
+      "nameJa": "ガイアナ ドル",
+      "nameEn": "Guyanaese Dollar",
+      "decimals": 2,
+      "flag": "🇬🇾"
+    },
+    {
+      "code": "HKD",
+      "symbol": "HK$",
+      "nameKo": "홍콩 달러",
+      "nameJa": "香港ドル",
+      "nameEn": "Hong Kong Dollar",
+      "decimals": 2,
+      "flag": "🇭🇰"
+    },
+    {
+      "code": "HNL",
+      "symbol": "L",
+      "nameKo": "온두라스 렘피라",
+      "nameJa": "ホンジュラス レンピラ",
+      "nameEn": "Honduran Lempira",
+      "decimals": 2,
+      "flag": "🇭🇳"
+    },
+    {
+      "code": "HRK",
+      "symbol": "kn",
+      "nameKo": "크로아티아 쿠나",
+      "nameJa": "クロアチア クーナ",
+      "nameEn": "Croatian Kuna",
+      "decimals": 2,
+      "flag": "🇭🇷"
+    },
+    {
+      "code": "HTG",
+      "symbol": "G",
+      "nameKo": "아이티 구르드",
+      "nameJa": "ハイチ グルド",
+      "nameEn": "Haitian Gourde",
+      "decimals": 2,
+      "flag": "🇭🇹"
+    },
+    {
+      "code": "HUF",
+      "symbol": "Ft",
+      "nameKo": "헝가리 포린트",
+      "nameJa": "ハンガリー フォリント",
+      "nameEn": "Hungarian Forint",
+      "decimals": 2,
+      "flag": "🇭🇺"
+    },
+    {
+      "code": "IDR",
+      "symbol": "Rp",
+      "nameKo": "인도네시아 루피아",
+      "nameJa": "インドネシア ルピア",
+      "nameEn": "Indonesian Rupiah",
+      "decimals": 2,
+      "flag": "🇮🇩"
+    },
+    {
+      "code": "ILS",
+      "symbol": "₪",
+      "nameKo": "이스라엘 신권 세켈",
+      "nameJa": "イスラエル新シェケル",
+      "nameEn": "Israeli New Shekel",
+      "decimals": 2,
+      "flag": "🇮🇱"
+    },
+    {
+      "code": "IMP",
+      "symbol": "£",
+      "nameKo": "맨섬 파운드",
+      "nameJa": "マン島 ポンド",
+      "nameEn": "Isle of Man Pound",
+      "decimals": 2,
+      "region": "IM",
+      "flag": "🇮🇲"
+    },
+    {
+      "code": "INR",
+      "symbol": "₹",
+      "nameKo": "인도 루피",
+      "nameJa": "インド ルピー",
+      "nameEn": "Indian Rupee",
+      "decimals": 2,
+      "flag": "🇮🇳"
+    },
+    {
+      "code": "IQD",
+      "symbol": "IQD",
+      "nameKo": "이라크 디나르",
+      "nameJa": "イラク ディナール",
+      "nameEn": "Iraqi Dinar",
+      "decimals": 3,
+      "flag": "🇮🇶"
+    },
+    {
+      "code": "IRR",
+      "symbol": "IRR",
+      "nameKo": "이란 리얄",
+      "nameJa": "イラン リアル",
+      "nameEn": "Iranian Rial",
+      "decimals": 2,
+      "flag": "🇮🇷"
+    },
+    {
+      "code": "ISK",
+      "symbol": "kr",
+      "nameKo": "아이슬란드 크로나",
+      "nameJa": "アイスランド クローナ",
+      "nameEn": "Icelandic Króna",
+      "decimals": 0,
+      "flag": "🇮🇸"
+    },
+    {
+      "code": "JEP",
+      "symbol": "£",
+      "nameKo": "저지 파운드",
+      "nameJa": "ジャージー ポンド",
+      "nameEn": "Jersey Pound",
+      "decimals": 2,
+      "region": "JE",
+      "flag": "🇯🇪"
+    },
+    {
+      "code": "JMD",
+      "symbol": "J$",
+      "nameKo": "자메이카 달러",
+      "nameJa": "ジャマイカ ドル",
+      "nameEn": "Jamaican Dollar",
+      "decimals": 2,
+      "flag": "🇯🇲"
+    },
+    {
+      "code": "JOD",
+      "symbol": "JD",
+      "nameKo": "요르단 디나르",
+      "nameJa": "ヨルダン ディナール",
+      "nameEn": "Jordanian Dinar",
+      "decimals": 3,
+      "flag": "🇯🇴"
+    },
+    {
+      "code": "JPY",
+      "symbol": "¥",
+      "nameKo": "일본 엔화",
+      "nameJa": "日本円",
+      "nameEn": "Japanese Yen",
+      "decimals": 0,
+      "flag": "🇯🇵"
+    },
+    {
+      "code": "KES",
+      "symbol": "KSh",
+      "nameKo": "케냐 실링",
+      "nameJa": "ケニア シリング",
+      "nameEn": "Kenyan Shilling",
+      "decimals": 2,
+      "flag": "🇰🇪"
+    },
+    {
+      "code": "KGS",
+      "symbol": "som",
+      "nameKo": "키르기스스탄 솜",
+      "nameJa": "キルギス ソム",
+      "nameEn": "Kyrgystani Som",
+      "decimals": 2,
+      "flag": "🇰🇬"
+    },
+    {
+      "code": "KHR",
+      "symbol": "៛",
+      "nameKo": "캄보디아 리얄",
+      "nameJa": "カンボジア リエル",
+      "nameEn": "Cambodian Riel",
+      "decimals": 2,
+      "flag": "🇰🇭"
+    },
+    {
+      "code": "KID",
+      "symbol": "$",
+      "nameKo": "키리바시 달러",
+      "nameJa": "キリバス ドル",
+      "nameEn": "Kiribati Dollar",
+      "decimals": 2,
+      "region": "KI",
+      "flag": "🇰🇮"
+    },
+    {
+      "code": "KMF",
+      "symbol": "CF",
+      "nameKo": "코모르 프랑",
+      "nameJa": "コモロ フラン",
+      "nameEn": "Comorian Franc",
+      "decimals": 0,
+      "flag": "🇰🇲"
+    },
+    {
+      "code": "KRW",
+      "symbol": "₩",
+      "nameKo": "대한민국 원",
+      "nameJa": "韓国ウォン",
+      "nameEn": "South Korean Won",
+      "decimals": 0,
+      "flag": "🇰🇷"
+    },
+    {
+      "code": "KWD",
+      "symbol": "KD",
+      "nameKo": "쿠웨이트 디나르",
+      "nameJa": "クウェート ディナール",
+      "nameEn": "Kuwaiti Dinar",
+      "decimals": 3,
+      "flag": "🇰🇼"
+    },
+    {
+      "code": "KYD",
+      "symbol": "CI$",
+      "nameKo": "케이맨 제도 달러",
+      "nameJa": "ケイマン諸島 ドル",
+      "nameEn": "Cayman Islands Dollar",
+      "decimals": 2,
+      "flag": "🇰🇾"
+    },
+    {
+      "code": "KZT",
+      "symbol": "₸",
+      "nameKo": "카자흐스탄 텐게",
+      "nameJa": "カザフスタン テンゲ",
+      "nameEn": "Kazakhstani Tenge",
+      "decimals": 2,
+      "flag": "🇰🇿"
+    },
+    {
+      "code": "LAK",
+      "symbol": "₭",
+      "nameKo": "라오스 키프",
+      "nameJa": "ラオス キープ",
+      "nameEn": "Laotian Kip",
+      "decimals": 2,
+      "flag": "🇱🇦"
+    },
+    {
+      "code": "LBP",
+      "symbol": "L£",
+      "nameKo": "레바논 파운드",
+      "nameJa": "レバノン ポンド",
+      "nameEn": "Lebanese Pound",
+      "decimals": 2,
+      "flag": "🇱🇧"
+    },
+    {
+      "code": "LKR",
+      "symbol": "Rs",
+      "nameKo": "스리랑카 루피",
+      "nameJa": "スリランカ ルピー",
+      "nameEn": "Sri Lankan Rupee",
+      "decimals": 2,
+      "flag": "🇱🇰"
+    },
+    {
+      "code": "LRD",
+      "symbol": "L$",
+      "nameKo": "라이베리아 달러",
+      "nameJa": "リベリア ドル",
+      "nameEn": "Liberian Dollar",
+      "decimals": 2,
+      "flag": "🇱🇷"
+    },
+    {
+      "code": "LSL",
+      "symbol": "L",
+      "nameKo": "레소토 로티",
+      "nameJa": "レソト ロティ",
+      "nameEn": "Lesotho Loti",
+      "decimals": 2,
+      "flag": "🇱🇸"
+    },
+    {
+      "code": "LYD",
+      "symbol": "LD",
+      "nameKo": "리비아 디나르",
+      "nameJa": "リビア ディナール",
+      "nameEn": "Libyan Dinar",
+      "decimals": 3,
+      "flag": "🇱🇾"
+    },
+    {
+      "code": "MAD",
+      "symbol": "DH",
+      "nameKo": "모로코 디렘",
+      "nameJa": "モロッコ ディルハム",
+      "nameEn": "Moroccan Dirham",
+      "decimals": 2,
+      "flag": "🇲🇦"
+    },
+    {
+      "code": "MDL",
+      "symbol": "L",
+      "nameKo": "몰도바 레이",
+      "nameJa": "モルドバ レイ",
+      "nameEn": "Moldovan Leu",
+      "decimals": 2,
+      "flag": "🇲🇩"
+    },
+    {
+      "code": "MGA",
+      "symbol": "Ar",
+      "nameKo": "마다가스카르 아리아리",
+      "nameJa": "マダガスカル アリアリ",
+      "nameEn": "Malagasy Ariary",
+      "decimals": 2,
+      "flag": "🇲🇬"
+    },
+    {
+      "code": "MKD",
+      "symbol": "ден",
+      "nameKo": "마케도니아 디나르",
+      "nameJa": "マケドニア デナル",
+      "nameEn": "Macedonian Denar",
+      "decimals": 2,
+      "flag": "🇲🇰"
+    },
+    {
+      "code": "MMK",
+      "symbol": "K",
+      "nameKo": "미얀마 키얏",
+      "nameJa": "ミャンマー チャット",
+      "nameEn": "Myanmar Kyat",
+      "decimals": 2,
+      "flag": "🇲🇲"
+    },
+    {
+      "code": "MNT",
+      "symbol": "₮",
+      "nameKo": "몽골 투그릭",
+      "nameJa": "モンゴル トグログ",
+      "nameEn": "Mongolian Tugrik",
+      "decimals": 2,
+      "flag": "🇲🇳"
+    },
+    {
+      "code": "MOP",
+      "symbol": "P",
+      "nameKo": "마카오 파타카",
+      "nameJa": "マカオ パタカ",
+      "nameEn": "Macanese Pataca",
+      "decimals": 2,
+      "flag": "🇲🇴"
+    },
+    {
+      "code": "MRU",
+      "symbol": "UM",
+      "nameKo": "모리타니 우기야",
+      "nameJa": "モーリタニア ウギア",
+      "nameEn": "Mauritanian Ouguiya",
+      "decimals": 2,
+      "flag": "🇲🇷"
+    },
+    {
+      "code": "MUR",
+      "symbol": "₨",
+      "nameKo": "모리셔스 루피",
+      "nameJa": "モーリシャス ルピー",
+      "nameEn": "Mauritian Rupee",
+      "decimals": 2,
+      "flag": "🇲🇺"
+    },
+    {
+      "code": "MVR",
+      "symbol": "Rf",
+      "nameKo": "몰디브 루피야",
+      "nameJa": "モルディブ ルフィア",
+      "nameEn": "Maldivian Rufiyaa",
+      "decimals": 2,
+      "flag": "🇲🇻"
+    },
+    {
+      "code": "MWK",
+      "symbol": "MK",
+      "nameKo": "말라위 콰쳐",
+      "nameJa": "マラウィ クワチャ",
+      "nameEn": "Malawian Kwacha",
+      "decimals": 2,
+      "flag": "🇲🇼"
+    },
+    {
+      "code": "MXN",
+      "symbol": "MX$",
+      "nameKo": "멕시코 페소",
+      "nameJa": "メキシコ ペソ",
+      "nameEn": "Mexican Peso",
+      "decimals": 2,
+      "flag": "🇲🇽"
+    },
+    {
+      "code": "MYR",
+      "symbol": "RM",
+      "nameKo": "말레이시아 링깃",
+      "nameJa": "マレーシア リンギット",
+      "nameEn": "Malaysian Ringgit",
+      "decimals": 2,
+      "flag": "🇲🇾"
+    },
+    {
+      "code": "MZN",
+      "symbol": "MT",
+      "nameKo": "모잠비크 메티칼",
+      "nameJa": "モザンビーク メティカル",
+      "nameEn": "Mozambican Metical",
+      "decimals": 2,
+      "flag": "🇲🇿"
+    },
+    {
+      "code": "NAD",
+      "symbol": "N$",
+      "nameKo": "나미비아 달러",
+      "nameJa": "ナミビア ドル",
+      "nameEn": "Namibian Dollar",
+      "decimals": 2,
+      "flag": "🇳🇦"
+    },
+    {
+      "code": "NGN",
+      "symbol": "₦",
+      "nameKo": "나이지리아 나이라",
+      "nameJa": "ナイジェリア ナイラ",
+      "nameEn": "Nigerian Naira",
+      "decimals": 2,
+      "flag": "🇳🇬"
+    },
+    {
+      "code": "NIO",
+      "symbol": "C$",
+      "nameKo": "니카라과 코르도바 오로",
+      "nameJa": "ニカラグア コルドバ オロ",
+      "nameEn": "Nicaraguan Córdoba",
+      "decimals": 2,
+      "flag": "🇳🇮"
+    },
+    {
+      "code": "NOK",
+      "symbol": "kr",
+      "nameKo": "노르웨이 크로네",
+      "nameJa": "ノルウェー クローネ",
+      "nameEn": "Norwegian Krone",
+      "decimals": 2,
+      "flag": "🇳🇴"
+    },
+    {
+      "code": "NPR",
+      "symbol": "Rs",
+      "nameKo": "네팔 루피",
+      "nameJa": "ネパール ルピー",
+      "nameEn": "Nepalese Rupee",
+      "decimals": 2,
+      "flag": "🇳🇵"
+    },
+    {
+      "code": "NZD",
+      "symbol": "NZ$",
+      "nameKo": "뉴질랜드 달러",
+      "nameJa": "ニュージーランド ドル",
+      "nameEn": "New Zealand Dollar",
+      "decimals": 2,
+      "flag": "🇳🇿"
+    },
+    {
+      "code": "OMR",
+      "symbol": "RO",
+      "nameKo": "오만 리얄",
+      "nameJa": "オマーン リアル",
+      "nameEn": "Omani Rial",
+      "decimals": 3,
+      "flag": "🇴🇲"
+    },
+    {
+      "code": "PAB",
+      "symbol": "B/.",
+      "nameKo": "파나마 발보아",
+      "nameJa": "パナマ バルボア",
+      "nameEn": "Panamanian Balboa",
+      "decimals": 2,
+      "flag": "🇵🇦"
+    },
+    {
+      "code": "PEN",
+      "symbol": "S/",
+      "nameKo": "페루 솔",
+      "nameJa": "ペルー ソル",
+      "nameEn": "Peruvian Sol",
+      "decimals": 2,
+      "flag": "🇵🇪"
+    },
+    {
+      "code": "PGK",
+      "symbol": "K",
+      "nameKo": "파푸아뉴기니 키나",
+      "nameJa": "パプアニューギニア キナ",
+      "nameEn": "Papua New Guinean Kina",
+      "decimals": 2,
+      "flag": "🇵🇬"
+    },
+    {
+      "code": "PHP",
+      "symbol": "₱",
+      "nameKo": "필리핀 페소",
+      "nameJa": "フィリピン ペソ",
+      "nameEn": "Philippine Piso",
+      "decimals": 2,
+      "flag": "🇵🇭"
+    },
+    {
+      "code": "PKR",
+      "symbol": "₨",
+      "nameKo": "파키스탄 루피",
+      "nameJa": "パキスタン ルピー",
+      "nameEn": "Pakistani Rupee",
+      "decimals": 2,
+      "flag": "🇵🇰"
+    },
+    {
+      "code": "PLN",
+      "symbol": "zł",
+      "nameKo": "폴란드 즐로티",
+      "nameJa": "ポーランド ズウォティ",
+      "nameEn": "Polish Zloty",
+      "decimals": 2,
+      "flag": "🇵🇱"
+    },
+    {
+      "code": "PYG",
+      "symbol": "₲",
+      "nameKo": "파라과이 과라니",
+      "nameJa": "パラグアイ グアラニ",
+      "nameEn": "Paraguayan Guarani",
+      "decimals": 0,
+      "flag": "🇵🇾"
+    },
+    {
+      "code": "QAR",
+      "symbol": "QR",
+      "nameKo": "카타르 리얄",
+      "nameJa": "カタール リアル",
+      "nameEn": "Qatari Rial",
+      "decimals": 2,
+      "flag": "🇶🇦"
+    },
+    {
+      "code": "RON",
+      "symbol": "lei",
+      "nameKo": "루마니아 레우",
+      "nameJa": "ルーマニア レイ",
+      "nameEn": "Romanian Leu",
+      "decimals": 2,
+      "flag": "🇷🇴"
+    },
+    {
+      "code": "RSD",
+      "symbol": "дин",
+      "nameKo": "세르비아 디나르",
+      "nameJa": "セルビア ディナール",
+      "nameEn": "Serbian Dinar",
+      "decimals": 2,
+      "flag": "🇷🇸"
+    },
+    {
+      "code": "RUB",
+      "symbol": "₽",
+      "nameKo": "러시아 루블",
+      "nameJa": "ロシア ルーブル",
+      "nameEn": "Russian Ruble",
+      "decimals": 2,
+      "flag": "🇷🇺"
+    },
+    {
+      "code": "RWF",
+      "symbol": "FRw",
+      "nameKo": "르완다 프랑",
+      "nameJa": "ルワンダ フラン",
+      "nameEn": "Rwandan Franc",
+      "decimals": 0,
+      "flag": "🇷🇼"
+    },
+    {
+      "code": "SAR",
+      "symbol": "SR",
+      "nameKo": "사우디아라비아 리얄",
+      "nameJa": "サウジ リヤル",
+      "nameEn": "Saudi Riyal",
+      "decimals": 2,
+      "flag": "🇸🇦"
+    },
+    {
+      "code": "SBD",
+      "symbol": "SI$",
+      "nameKo": "솔로몬 제도 달러",
+      "nameJa": "ソロモン諸島 ドル",
+      "nameEn": "Solomon Islands Dollar",
+      "decimals": 2,
+      "flag": "🇸🇧"
+    },
+    {
+      "code": "SCR",
+      "symbol": "₨",
+      "nameKo": "세이셸 루피",
+      "nameJa": "セーシェル ルピー",
+      "nameEn": "Seychellois Rupee",
+      "decimals": 2,
+      "flag": "🇸🇨"
+    },
+    {
+      "code": "SDG",
+      "symbol": "LS",
+      "nameKo": "수단 파운드",
+      "nameJa": "スーダン ポンド",
+      "nameEn": "Sudanese Pound",
+      "decimals": 2,
+      "flag": "🇸🇩"
+    },
+    {
+      "code": "SEK",
+      "symbol": "kr",
+      "nameKo": "스웨덴 크로나",
+      "nameJa": "スウェーデン クローナ",
+      "nameEn": "Swedish Krona",
+      "decimals": 2,
+      "flag": "🇸🇪"
+    },
+    {
+      "code": "SGD",
+      "symbol": "S$",
+      "nameKo": "싱가포르 달러",
+      "nameJa": "シンガポール ドル",
+      "nameEn": "Singapore Dollar",
+      "decimals": 2,
+      "flag": "🇸🇬"
+    },
+    {
+      "code": "SHP",
+      "symbol": "£",
+      "nameKo": "세인트헬레나 파운드",
+      "nameJa": "セントヘレナ ポンド",
+      "nameEn": "St. Helena Pound",
+      "decimals": 2,
+      "flag": "🇸🇭"
+    },
+    {
+      "code": "SLE",
+      "symbol": "Le",
+      "nameKo": "시에라리온 리온(신)",
+      "nameJa": "シエラレオネ レオン(新)",
+      "nameEn": "Sierra Leonean Leone (New)",
+      "decimals": 2,
+      "flag": "🇸🇱"
+    },
+    {
+      "code": "SLL",
+      "symbol": "Le",
+      "nameKo": "시에라리온 리온",
+      "nameJa": "シエラレオネ レオン",
+      "nameEn": "Sierra Leonean Leone",
+      "decimals": 2,
+      "flag": "🇸🇱"
+    },
+    {
+      "code": "SOS",
+      "symbol": "Sh",
+      "nameKo": "소말리아 실링",
+      "nameJa": "ソマリア シリング",
+      "nameEn": "Somali Shilling",
+      "decimals": 2,
+      "flag": "🇸🇴"
+    },
+    {
+      "code": "SRD",
+      "symbol": "$",
+      "nameKo": "수리남 달러",
+      "nameJa": "スリナム ドル",
+      "nameEn": "Surinamese Dollar",
+      "decimals": 2,
+      "flag": "🇸🇷"
+    },
+    {
+      "code": "SSP",
+      "symbol": "£",
+      "nameKo": "남수단 파운드",
+      "nameJa": "南スーダン ポンド",
+      "nameEn": "South Sudanese Pound",
+      "decimals": 2,
+      "flag": "🇸🇸"
+    },
+    {
+      "code": "STN",
+      "symbol": "Db",
+      "nameKo": "상투메 프린시페 도브라",
+      "nameJa": "サントメ・プリンシペ ドブラ",
+      "nameEn": "São Tomé & Príncipe Dobra",
+      "decimals": 2,
+      "flag": "🇸🇹"
+    },
+    {
+      "code": "SYP",
+      "symbol": "LS",
+      "nameKo": "시리아 파운드",
+      "nameJa": "シリア ポンド",
+      "nameEn": "Syrian Pound",
+      "decimals": 2,
+      "flag": "🇸🇾"
+    },
+    {
+      "code": "SZL",
+      "symbol": "L",
+      "nameKo": "스와질란드 릴랑게니",
+      "nameJa": "スワジランド リランゲニ",
+      "nameEn": "Swazi Lilangeni",
+      "decimals": 2,
+      "flag": "🇸🇿"
+    },
+    {
+      "code": "THB",
+      "symbol": "฿",
+      "nameKo": "태국 바트",
+      "nameJa": "タイ バーツ",
+      "nameEn": "Thai Baht",
+      "decimals": 2,
+      "flag": "🇹🇭"
+    },
+    {
+      "code": "TJS",
+      "symbol": "SM",
+      "nameKo": "타지키스탄 소모니",
+      "nameJa": "タジキスタン ソモニ",
+      "nameEn": "Tajikistani Somoni",
+      "decimals": 2,
+      "flag": "🇹🇯"
+    },
+    {
+      "code": "TMT",
+      "symbol": "m",
+      "nameKo": "투르크메니스탄 마나트",
+      "nameJa": "トルクメニスタン マナト",
+      "nameEn": "Turkmenistani Manat",
+      "decimals": 2,
+      "flag": "🇹🇲"
+    },
+    {
+      "code": "TND",
+      "symbol": "DT",
+      "nameKo": "튀니지 디나르",
+      "nameJa": "チュニジア ディナール",
+      "nameEn": "Tunisian Dinar",
+      "decimals": 3,
+      "flag": "🇹🇳"
+    },
+    {
+      "code": "TOP",
+      "symbol": "T$",
+      "nameKo": "통가 파앙가",
+      "nameJa": "トンガ パ・アンガ",
+      "nameEn": "Tongan Paʻanga",
+      "decimals": 2,
+      "flag": "🇹🇴"
+    },
+    {
+      "code": "TRY",
+      "symbol": "₺",
+      "nameKo": "터키 리라",
+      "nameJa": "トルコ リラ",
+      "nameEn": "Turkish Lira",
+      "decimals": 2,
+      "flag": "🇹🇷"
+    },
+    {
+      "code": "TTD",
+      "symbol": "TT$",
+      "nameKo": "트리니다드 토바고 달러",
+      "nameJa": "トリニダード・トバゴ ドル",
+      "nameEn": "Trinidad & Tobago Dollar",
+      "decimals": 2,
+      "flag": "🇹🇹"
+    },
+    {
+      "code": "TVD",
+      "symbol": "$",
+      "nameKo": "투발루 달러",
+      "nameJa": "ツバル ドル",
+      "nameEn": "Tuvaluan Dollar",
+      "decimals": 2,
+      "region": "TV",
+      "flag": "🇹🇻"
+    },
+    {
+      "code": "TWD",
+      "symbol": "NT$",
+      "nameKo": "대만 달러",
+      "nameJa": "台湾ドル",
+      "nameEn": "Taiwan Dollar",
+      "decimals": 2,
+      "flag": "🇹🇼"
+    },
+    {
+      "code": "TZS",
+      "symbol": "TSh",
+      "nameKo": "탄자니아 실링",
+      "nameJa": "タンザニア シリング",
+      "nameEn": "Tanzanian Shilling",
+      "decimals": 2,
+      "flag": "🇹🇿"
+    },
+    {
+      "code": "UAH",
+      "symbol": "₴",
+      "nameKo": "우크라이나 그리브나",
+      "nameJa": "ウクライナ グリブナ",
+      "nameEn": "Ukrainian Hryvnia",
+      "decimals": 2,
+      "flag": "🇺🇦"
+    },
+    {
+      "code": "UGX",
+      "symbol": "USh",
+      "nameKo": "우간다 실링",
+      "nameJa": "ウガンダ シリング",
+      "nameEn": "Ugandan Shilling",
+      "decimals": 0,
+      "flag": "🇺🇬"
+    },
+    {
+      "code": "USD",
+      "symbol": "$",
+      "nameKo": "미국 달러",
+      "nameJa": "米ドル",
+      "nameEn": "US Dollar",
+      "decimals": 2,
+      "flag": "🇺🇸"
+    },
+    {
+      "code": "UYU",
+      "symbol": "$U",
+      "nameKo": "우루과이 페소",
+      "nameJa": "ウルグアイ ペソ",
+      "nameEn": "Uruguayan Peso",
+      "decimals": 2,
+      "flag": "🇺🇾"
+    },
+    {
+      "code": "UZS",
+      "symbol": "so'm",
+      "nameKo": "우즈베키스탄 숨",
+      "nameJa": "ウズベキスタン スム",
+      "nameEn": "Uzbekistani Som",
+      "decimals": 2,
+      "flag": "🇺🇿"
+    },
+    {
+      "code": "VES",
+      "symbol": "Bs.S",
+      "nameKo": "베네수엘라 볼리바르",
+      "nameJa": "ベネズエラ ボリバル",
+      "nameEn": "Venezuelan Bolívar",
+      "decimals": 2,
+      "flag": "🇻🇪"
+    },
+    {
+      "code": "VND",
+      "symbol": "₫",
+      "nameKo": "베트남 동",
+      "nameJa": "ベトナム ドン",
+      "nameEn": "Vietnamese Dong",
+      "decimals": 0,
+      "flag": "🇻🇳"
+    },
+    {
+      "code": "VUV",
+      "symbol": "VT",
+      "nameKo": "바누아투 바투",
+      "nameJa": "バヌアツ バツ",
+      "nameEn": "Vanuatu Vatu",
+      "decimals": 0,
+      "flag": "🇻🇺"
+    },
+    {
+      "code": "WST",
+      "symbol": "T",
+      "nameKo": "사모아 탈라",
+      "nameJa": "サモア タラ",
+      "nameEn": "Samoan Tala",
+      "decimals": 2,
+      "flag": "🇼🇸"
+    },
+    {
+      "code": "XAF",
+      "symbol": "FCFA",
+      "nameKo": "중앙아프리카 CFA 프랑",
+      "nameJa": "中央アフリカ CFA フラン",
+      "nameEn": "Central African CFA Franc",
+      "decimals": 0,
+      "flag": "🌍"
+    },
+    {
+      "code": "XCD",
+      "symbol": "EC$",
+      "nameKo": "동카리브 달러",
+      "nameJa": "東カリブ ドル",
+      "nameEn": "East Caribbean Dollar",
+      "decimals": 2,
+      "flag": "🌎"
+    },
+    {
+      "code": "XCG",
+      "symbol": "Cg",
+      "nameKo": "카리브 길더",
+      "nameJa": "カリブ ギルダー",
+      "nameEn": "Caribbean Guilder",
+      "decimals": 2,
+      "flag": "🇨🇼"
+    },
+    {
+      "code": "XDR",
+      "symbol": "SDR",
+      "nameKo": "특별인출권",
+      "nameJa": "特別引き出し権",
+      "nameEn": "Special Drawing Rights",
+      "decimals": 0,
+      "flag": "🌐"
+    },
+    {
+      "code": "XOF",
+      "symbol": "CFA",
+      "nameKo": "서아프리카 CFA 프랑",
+      "nameJa": "西アフリカ CFA フラン",
+      "nameEn": "West African CFA Franc",
+      "decimals": 0,
+      "flag": "🌍"
+    },
+    {
+      "code": "XPF",
+      "symbol": "CFPF",
+      "nameKo": "CFP 프랑",
+      "nameJa": "CFP フラン",
+      "nameEn": "CFP Franc",
+      "decimals": 0,
+      "flag": "🇵🇫"
+    },
+    {
+      "code": "YER",
+      "symbol": "YER",
+      "nameKo": "예멘 리알",
+      "nameJa": "イエメン リアル",
+      "nameEn": "Yemeni Rial",
+      "decimals": 2,
+      "flag": "🇾🇪"
+    },
+    {
+      "code": "ZAR",
+      "symbol": "R",
+      "nameKo": "남아프리카 랜드",
+      "nameJa": "南アフリカ ランド",
+      "nameEn": "South African Rand",
+      "decimals": 2,
+      "flag": "🇿🇦"
+    },
+    {
+      "code": "ZMW",
+      "symbol": "ZK",
+      "nameKo": "잠비아 콰쳐",
+      "nameJa": "ザンビア クワチャ",
+      "nameEn": "Zambian Kwacha",
+      "decimals": 2,
+      "flag": "🇿🇲"
+    },
+    {
+      "code": "ZWG",
+      "symbol": "ZiG",
+      "nameKo": "짐바브웨 골드",
+      "nameJa": "ジンバブエ ゴールド",
+      "nameEn": "Zimbabwe Gold",
+      "decimals": 2,
+      "flag": "🇿🇼"
+    },
+    {
+      "code": "ZWL",
+      "symbol": "Z$",
+      "nameKo": "짐바브웨 달러 (2009)",
+      "nameJa": "ジンバブエ ドル (2009)",
+      "nameEn": "Zimbabwean Dollar (2009)",
+      "decimals": 2,
+      "flag": "🇿🇼"
+    }
   ]
 }

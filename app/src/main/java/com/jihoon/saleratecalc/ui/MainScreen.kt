@@ -33,6 +33,10 @@ import java.util.Locale
 fun formatTimestamp(ms: Long): String =
     SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
 
+/** 환율 화면 기준 시각: "2026.12.29 13:46" 꼴 */
+fun formatTimestampDot(ms: Long): String =
+    SimpleDateFormat("yyyy.MM.dd HH:mm", Locale.getDefault()).format(Date(ms))
+
 @Composable
 fun MainScreen(
     state: UiState,

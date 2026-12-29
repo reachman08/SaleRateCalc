@@ -10,44 +10,59 @@
 
     <!-- Calc tab -->
     <string name="calc_currency_label">Currency</string>
-    <string name="calc_price_hint">Enter price</string>
     <string name="calc_price_label">Original price</string>
+    <string name="calc_price_hint">Enter price</string>
     <string name="calc_discount_label">Discount</string>
-    <string name="calc_extra_toggle">+ Extra discount</string>
     <string name="calc_extra_label">Extra discount</string>
     <string name="calc_effective_discount">Total discount %1$s%%</string>
     <string name="calc_tax_label">Tax</string>
     <string name="calc_tax_none">No tax</string>
-    <string name="calc_tax_hint">Tax is added to the price you entered</string>
+    <string name="calc_tax_none_short">None</string>
     <string name="calc_result_final">Final price</string>
     <string name="calc_result_saved">You save</string>
     <string name="calc_result_tax">Tax (%1$s%%)</string>
     <string name="calc_result_discounted">After discount</string>
-    <string name="calc_convert_title">In other currencies</string>
     <string name="calc_save">Save</string>
     <string name="calc_saved_done">Saved to history</string>
-    <string name="calc_memo_hint">Memo (optional)</string>
     <string name="calc_need_price">Enter an amount to calculate instantly</string>
-    <string name="calc_rate_unavailable">No rate — refresh in the FX tab</string>
-    <string name="calc_quick_discount">Quick discount</string>
+    <string name="calc_extra_toggle_short">+Extra</string>
+    <string name="calc_convert_line">≈ %1$s</string>
 
     <!-- FX tab -->
-    <string name="fx_title">Currency converter</string>
-    <string name="fx_from">You send</string>
-    <string name="fx_to">You get</string>
-    <string name="fx_swap">⇅ Swap</string>
-    <string name="fx_refresh">↻ Refresh rates</string>
-    <string name="fx_refreshing">Loading rates…</string>
-    <string name="fx_rates_title">Today’s rates</string>
+    <string name="fx_title">Currency Converter</string>
+    <string name="fx_from_currency">From Currency</string>
+    <string name="fx_to_currency">To Currency</string>
+    <string name="fx_as_of">Rates as of %1$s</string>
+    <string name="fx_offline_short">Offline</string>
+    <string name="fx_pair_rate">* 1 %1$s = %2$s %3$s</string>
+    <string name="fx_rate_missing">Rate unavailable</string>
+    <string name="fx_swap_desc">Swap currencies</string>
     <string name="fx_updated_at">Rates updated: %1$s</string>
     <string name="fx_offline_cached">Offline — cached rates</string>
     <string name="fx_online">Online</string>
     <string name="fx_no_rates">No rates yet. Tap refresh.</string>
     <string name="fx_rate_error">Could not fetch rates. Using cached rates.</string>
-    <string name="fx_100_jpy">¥100 = %1$s</string>
-    <string name="fx_1_usd">$1 = %1$s</string>
-    <string name="fx_rate_generic">1 %1$s = %2$s</string>
-    <string name="fx_invalid">—</string>
+    <string name="fx_refresh">↻ Refresh rates</string>
+    <string name="fx_refreshing">Loading rates…</string>
+
+    <!-- Built-in keypad -->
+    <string name="keypad_backspace">Backspace</string>
+    <string name="keypad_clear">Clear all</string>
+    <string name="keypad_operators">Operators + - × ÷ =</string>
+    <string name="keypad_cycle">Switch input field</string>
+    <string name="keypad_div_zero">Cannot divide by zero</string>
+
+    <!-- Currency picker -->
+    <string name="currency_picker_title">Currency</string>
+    <string name="currency_search_hint">Search</string>
+    <string name="currency_edit_list">Edit list</string>
+    <string name="currency_edit_done">Done</string>
+    <string name="currency_cancel">Cancel</string>
+    <string name="currency_edit_hint">Check favorites to pin them (at least 2)</string>
+    <string name="currency_section_favorites">Favorites</string>
+    <string name="currency_section_all">All currencies</string>
+    <string name="currency_help">Search by currency name or code (JPY, KRW…). In ‘Edit list’, check currencies to pin them to the top.</string>
+    <string name="currency_search_empty">No matches</string>
 
     <!-- History tab -->
     <string name="history_title">History</string>
@@ -73,13 +88,13 @@
     <string name="lang_ko">한국어</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_en">English</string>
-    <string name="settings_currencies">Active currencies</string>
-    <string name="settings_currencies_hint">Choose currencies shown in the calculator and FX converter (at least 2)</string>
+    <string name="settings_currencies">Favorite currencies</string>
+    <string name="settings_currencies_hint">Favorites appear at the top of the currency picker and in the Calc conversion line. Change them in the picker’s ‘Edit list’ (at least 2)</string>
+    <string name="settings_currencies_count">%1$s currencies available · %2$s pinned</string>
     <string name="settings_currency_update">↻ Update currency list (GitHub)</string>
     <string name="settings_currency_updating">Loading currency list…</string>
-    <string name="settings_currency_updated">Loaded %1$s currencies. Toggle them below.</string>
-    <string name="settings_currency_error">Could not load the currency list. Using built-in currencies.</string>
-    <string name="settings_extra_none">No extra currencies — tap the button above</string>
+    <string name="settings_currency_updated">Updated the currency list (%1$s currencies).</string>
+    <string name="settings_currency_error">Could not load the currency list. Using the built-in list.</string>
     <string name="settings_fx">Exchange rates</string>
     <string name="settings_tax_default">Default tax mode</string>
     <string name="settings_error_log">Error log</string>
@@ -106,5 +121,5 @@
     <string name="settings_update_install_opened">Install screen opened</string>
     <string name="settings_install_permission_needed">Allow “Install unknown apps”, then tap again</string>
     <string name="settings_privacy_note">Rates come from open.er-api.com and currency/update lists from GitHub only. Your amounts and history stay on this phone.</string>
-    <string name="settings_currency_min_two">Keep at least 2 currencies on</string>
+    <string name="settings_currency_min_two">Keep at least 2 pinned currencies</string>
 </resources>

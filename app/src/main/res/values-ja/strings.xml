@@ -10,44 +10,59 @@
 
     <!-- 計算タブ -->
     <string name="calc_currency_label">通貨</string>
-    <string name="calc_price_hint">価格を入力</string>
     <string name="calc_price_label">元の価格</string>
+    <string name="calc_price_hint">価格を入力</string>
     <string name="calc_discount_label">割引率</string>
-    <string name="calc_extra_toggle">＋追加割引</string>
     <string name="calc_extra_label">追加割引率</string>
     <string name="calc_effective_discount">合計割引率 %1$s%%</string>
     <string name="calc_tax_label">税金</string>
     <string name="calc_tax_none">税なし</string>
-    <string name="calc_tax_hint">税は入力した価格に加算されます</string>
+    <string name="calc_tax_none_short">なし</string>
     <string name="calc_result_final">最終金額</string>
     <string name="calc_result_saved">節約額</string>
     <string name="calc_result_tax">税 (%1$s%%)</string>
     <string name="calc_result_discounted">割引後価格</string>
-    <string name="calc_convert_title">他の通貨で見ると</string>
     <string name="calc_save">保存</string>
     <string name="calc_saved_done">履歴に保存しました</string>
-    <string name="calc_memo_hint">メモ（任意）</string>
     <string name="calc_need_price">金額を入力するとすぐに計算されます</string>
-    <string name="calc_rate_unavailable">レートなし — 為替タブで更新</string>
-    <string name="calc_quick_discount">クイック割引</string>
+    <string name="calc_extra_toggle_short">＋追加割引</string>
+    <string name="calc_convert_line">換算: %1$s</string>
 
     <!-- 為替タブ -->
-    <string name="fx_title">為替計算機</string>
-    <string name="fx_from">送る金額</string>
-    <string name="fx_to">受け取る金額</string>
-    <string name="fx_swap">⇅ 通貨を入れ替え</string>
-    <string name="fx_refresh">↻ レート更新</string>
-    <string name="fx_refreshing">レートを取得中…</string>
-    <string name="fx_rates_title">今日のレート</string>
+    <string name="fx_title">通貨換算</string>
+    <string name="fx_from_currency">送る通貨</string>
+    <string name="fx_to_currency">受け取る通貨</string>
+    <string name="fx_as_of">基準時刻: %1$s</string>
+    <string name="fx_offline_short">オフライン</string>
+    <string name="fx_pair_rate">* 1 %1$s = %2$s %3$s</string>
+    <string name="fx_rate_missing">レートなし</string>
+    <string name="fx_swap_desc">通貨を入れ替える</string>
     <string name="fx_updated_at">最新レート: %1$s</string>
     <string name="fx_offline_cached">オフライン — 保存済みレート</string>
     <string name="fx_online">オンライン</string>
     <string name="fx_no_rates">まだレートがありません。更新を押してください。</string>
     <string name="fx_rate_error">レートを取得できませんでした。保存済みのレートを使います。</string>
-    <string name="fx_100_jpy">100円 = %1$s</string>
-    <string name="fx_1_usd">1ドル = %1$s</string>
-    <string name="fx_rate_generic">%1$s 1 = %2$s</string>
-    <string name="fx_invalid">—</string>
+    <string name="fx_refresh">↻ レート更新</string>
+    <string name="fx_refreshing">レートを取得中…</string>
+
+    <!-- 内蔵キーパッド -->
+    <string name="keypad_backspace">1文字消す</string>
+    <string name="keypad_clear">すべて消す</string>
+    <string name="keypad_operators">演算子 ＋－×÷＝</string>
+    <string name="keypad_cycle">入力欄を切り替える</string>
+    <string name="keypad_div_zero">0では割れません</string>
+
+    <!-- 通貨選択画面 -->
+    <string name="currency_picker_title">通貨</string>
+    <string name="currency_search_hint">通貨を検索</string>
+    <string name="currency_edit_list">リスト編集</string>
+    <string name="currency_edit_done">完了</string>
+    <string name="currency_cancel">キャンセル</string>
+    <string name="currency_edit_hint">チェックしてお気に入りに固定します（2つ以上）</string>
+    <string name="currency_section_favorites">お気に入り</string>
+    <string name="currency_section_all">すべての通貨</string>
+    <string name="currency_help">通貨名やコード（JPY、KRW…）で検索できます。「リスト編集」でチェックするとお気に入りとして上に固定されます。</string>
+    <string name="currency_search_empty">該当する通貨がありません</string>
 
     <!-- 履歴タブ -->
     <string name="history_title">計算履歴</string>
@@ -73,13 +88,13 @@
     <string name="lang_ko">한국어</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_en">English</string>
-    <string name="settings_currencies">使用する通貨</string>
-    <string name="settings_currencies_hint">計算と為替に表示する通貨を選びます（2つ以上）</string>
+    <string name="settings_currencies">お気に入り通貨</string>
+    <string name="settings_currencies_hint">お気に入り通貨は通貨選択画面の上部と計算タブの換算ラインに表示されます。通貨選択画面の「リスト編集」で変更できます（2つ以上）</string>
+    <string name="settings_currencies_count">全%1$s通貨が利用可能 · お気に入り%2$s件</string>
     <string name="settings_currency_update">↻ 通貨リスト更新 (GitHub)</string>
     <string name="settings_currency_updating">通貨リストを取得中…</string>
-    <string name="settings_currency_updated">通貨を%1$s件取得しました。下でオンにできます。</string>
-    <string name="settings_currency_error">通貨リストを取得できませんでした。基本通貨を使います。</string>
-    <string name="settings_extra_none">追加通貨なし — 上のボタンで取得</string>
+    <string name="settings_currency_updated">通貨リストを更新しました（%1$s件）。</string>
+    <string name="settings_currency_error">通貨リストを取得できませんでした。内蔵リストを使います。</string>
     <string name="settings_fx">為替レート</string>
     <string name="settings_tax_default">既定の税モード</string>
     <string name="settings_error_log">エラーログ</string>
@@ -106,5 +121,5 @@
     <string name="settings_update_install_opened">インストール画面を開きました</string>
     <string name="settings_install_permission_needed">「提供元不明のアプリ」を許可してからもう一度押してください</string>
     <string name="settings_privacy_note">レートは open.er-api.com、通貨・アップデート情報は GitHub からのみ取得します。入力した金額と履歴は端末内にのみ保存されます。</string>
-    <string name="settings_currency_min_two">通貨は2つ以上オンにしてください</string>
+    <string name="settings_currency_min_two">お気に入り通貨は2つ以上にしてください</string>
 </resources>

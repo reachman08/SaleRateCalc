@@ -60,6 +60,17 @@ class MoneyFormatTest {
     }
 
     @Test
+    fun formatRatePlain_matchesPairRateExamples() {
+        assertEquals("8.19", MoneyFormat.formatRatePlain(8.186456))
+        assertEquals("1,432", MoneyFormat.formatRatePlain(1432.0))
+        assertEquals("1,432.5", MoneyFormat.formatRatePlain(1432.5))
+        assertEquals("0.006945", MoneyFormat.formatRatePlain(0.006945))
+        assertEquals("0.0007", MoneyFormat.formatRatePlain(0.0007))
+        assertEquals("0.9198", MoneyFormat.formatRatePlain(0.9198))
+        assertEquals("—", MoneyFormat.formatRatePlain(Double.NaN))
+    }
+
+    @Test
     fun formatPercent_trimsTrailingZeros() {
         assertEquals("28", MoneyFormat.formatPercent(28.000000000000004))
         assertEquals("19.25", MoneyFormat.formatPercent(19.25))

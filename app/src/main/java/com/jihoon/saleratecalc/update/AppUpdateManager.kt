@@ -47,7 +47,7 @@ object AppUpdateManager {
     const val UPDATE_URL = UpdateSecurity.MANIFEST_URL
     private const val MAX_JSON_CHARS = 128 * 1024
     private const val MAX_APK_BYTES = 60L * 1024 * 1024
-    private const val USER_AGENT = "SaleRateCalc/1.0.0 (Android)"
+    private const val USER_AGENT = "SaleRateCalc/1.1.0 (Android)"
 
     fun currentVersionCode(): Int = BuildConfig.VERSION_CODE
     fun currentVersionName(): String = BuildConfig.VERSION_NAME
